@@ -1,0 +1,42 @@
+[2026-02-10 18:05:06] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-10 18:05:06] [Info] SENDING FILE TO SERVER
+[2026-02-10 18:05:06] [Info] ─────────────────────────────────────────
+[2026-02-10 18:05:06] [Info] Source: C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\Files\Original\test2.txt
+[2026-02-10 18:05:06] [Info] Server: 127.0.0.1:5000
+[2026-02-10 18:05:06] [Info] Algorithm: RC4
+[2026-02-10 18:05:06] [Info] Hash: BLAKE-256
+[2026-02-10 18:05:06] [Info] ─────────────────────────────────────────
+[2026-02-10 18:05:06] [Info] Step 1: Encrypting and generating BLAKE hash...
+[2026-02-10 18:05:06] [Info] Starting encryption of file: C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\Files\Original\test2.txt
+[2026-02-10 18:05:06] [Info] File read: 1154 bytes
+[2026-02-10 18:05:06] [Info] File encrypted: 1154 bytes
+[2026-02-10 18:05:06] [Info] Computing BLAKE hash...
+[2026-02-10 18:05:06] [Success] Hash computed: c08735be1767db13492cccf1b2fa1b98b8e77db38c90b6bd0783a8ef99060b0d
+[2026-02-10 18:05:06] [Success] File saved: C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\Files\Temp\SEND_31fe2f53-f08a-43ee-84a5-34432d496095.enc
+[2026-02-10 18:05:06] [Success] ✓ Encrypted copy: C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\Files\Encrypted\ENC_test2.txt.enc
+[2026-02-10 18:05:06] [Info] Step 2: Sending to server...
+[2026-02-10 18:05:06] [Success] ✓ Sent 1.44 KB
+[2026-02-10 18:05:06] [Info] Step 3: Waiting for server response...
+[2026-02-10 18:05:06] [Success] ✓ Server confirmed decryption and hash verification!
+[2026-02-10 18:05:06] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-10 18:06:54] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-10 18:06:54] [Info] SENDING FILE TO SERVER
+[2026-02-10 18:06:54] [Info] ─────────────────────────────────────────
+[2026-02-10 18:06:54] [Info] Source: D:\fun loadParks() {.txt
+[2026-02-10 18:06:54] [Info] Server: 127.0.0.1:5000
+[2026-02-10 18:06:54] [Info] Algorithm: XTEA_CBC
+[2026-02-10 18:06:54] [Info] Hash: BLAKE-256
+[2026-02-10 18:06:54] [Info] ─────────────────────────────────────────
+[2026-02-10 18:06:54] [Info] Step 1: Encrypting and generating BLAKE hash...
+[2026-02-10 18:06:54] [Info] Starting encryption of file: D:\fun loadParks() {.txt
+[2026-02-10 18:06:54] [Info] File read: 2658 bytes
+[2026-02-10 18:06:54] [Info] File encrypted: 2664 bytes
+[2026-02-10 18:06:54] [Info] Computing BLAKE hash...
+[2026-02-10 18:06:54] [Success] Hash computed: d5342cc89e62fd3b9d9277c52d8e9fa95efba7d2c97cdee221ba766bd2d97a30
+[2026-02-10 18:06:54] [Success] File saved: C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\Files\Temp\SEND_e8c95fbc-431a-4bd2-bc2d-1cbebed76718.enc
+[2026-02-10 18:06:54] [Success] ✓ Encrypted copy: C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\Files\Encrypted\ENC_fun loadParks() {.txt.enc
+[2026-02-10 18:06:54] [Info] Step 2: Sending to server...
+[2026-02-10 18:06:54] [Success] ✓ Sent 2.94 KB
+[2026-02-10 18:06:54] [Info] Step 3: Waiting for server response...
+[2026-02-10 18:06:54] [Success] ✓ Server confirmed decryption and hash verification!
+[2026-02-10 18:06:54] [Info] ═══════════════════════════════════════════════════════════

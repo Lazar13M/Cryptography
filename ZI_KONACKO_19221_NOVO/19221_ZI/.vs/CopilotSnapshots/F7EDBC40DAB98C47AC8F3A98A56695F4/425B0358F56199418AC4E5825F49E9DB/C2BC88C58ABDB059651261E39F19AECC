@@ -1,0 +1,521 @@
+﻿using _19221_ZI.Services;
+using _19221_ZI.Models;
+
+namespace _19221_ZI
+{
+    public partial class Form1 : Form
+    {
+        private Logger _logger;
+        private CryptoService _cryptoService;
+        private FileEncryptionService _fileEncryptionService;
+        private FileSystemWatcherService _fswService;
+        private NetworkService _networkService;
+        private bool _fswRunning = false;
+        private bool _networkServerRunning = false;
+
+        public Form1()
+        {
+            InitializeComponent();
+            InitializeServices();
+            SetupEventHandlers();
+            UpdateLogsDisplay();
+        }
+
+        private void InitializeServices()
+        {
+            string logsDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "crypto_logs");
+            _logger = new Logger(logsDirectory);
+            _cryptoService = new CryptoService(_logger);
+            _fileEncryptionService = new FileEncryptionService(_cryptoService, _logger);
+            _fswService = new FileSystemWatcherService(_logger, _fileEncryptionService, "");
+            _networkService = new NetworkService(_logger, _fileEncryptionService);
+
+            _logger.Log("Application started", LogLevel.Success);
+        }
+
+        private void SetupEventHandlers()
+        {
+            // Wire up event handlers
+            var tabControl = Controls.OfType<TabControl>().FirstOrDefault();
+            if (tabControl == null) return;
+
+            foreach (TabPage tab in tabControl.TabPages)
+            {
+                if (tab.Name == "encryptionTab")
+                {
+                    var encryptBtn = tab.Controls["encryptBtn"] as Button;
+                    if (encryptBtn != null)
+                    {
+                        encryptBtn.Click += (s, e) =>
+                        {
+                            var sourceTb = tab.Controls["sourcePathTb"] as TextBox;
+                            var outputTb = tab.Controls["outputDirTb"] as TextBox;
+                            var keyTb = tab.Controls["keyTb"] as TextBox;
+                            var algoCb = tab.Controls["algoCb"] as ComboBox;
+                            EncryptFile(sourceTb, outputTb, keyTb, algoCb);
+                        };
+                    }
+                }
+                else if (tab.Name == "decryptionTab")
+                {
+                    var decryptBtn = tab.Controls["decryptBtn"] as Button;
+                    if (decryptBtn != null)
+                    {
+                        decryptBtn.Click += (s, e) =>
+                        {
+                            var sourceTb = tab.Controls["decryptSourceTb"] as TextBox;
+                            var outputTb = tab.Controls["decryptOutputDirTb"] as TextBox;
+                            var keyTb = tab.Controls["decryptKeyTb"] as TextBox;
+                            var algoCb = tab.Controls["decryptAlgoCb"] as ComboBox;
+                            DecryptFile(sourceTb, outputTb, keyTb, algoCb);
+                        };
+                    }
+                }
+                else if (tab.Name == "fswTab")
+                {
+                    var toggleBtn = tab.Controls["fswToggleBtn"] as Button;
+                    if (toggleBtn != null)
+                    {
+                        toggleBtn.Click += (s, e) =>
+                        {
+                            var watchTb = tab.Controls["fswWatchDirTb"] as TextBox;
+                            var outputTb = tab.Controls["fswOutputDirTb"] as TextBox;
+                            var keyTb = tab.Controls["fswKeyTb"] as TextBox;
+                            var algoCb = tab.Controls["fswAlgoCb"] as ComboBox;
+                            ToggleFSW(watchTb, outputTb, keyTb, algoCb, toggleBtn);
+                        };
+                    }
+                }
+                else if (tab.Name == "networkTab")
+                {
+                    var actionBtn = tab.Controls["networkActionBtn"] as Button;
+                    var modeCb = tab.Controls["networkModeCb"] as ComboBox;
+                    var hostTb = tab.Controls["networkHostTb"] as TextBox;
+                    var portTb = tab.Controls["networkPortTb"] as TextBox;
+
+                    // Ensure host textbox reflects mode (server vs client)
+                    if (modeCb != null && hostTb != null)
+                    {
+                        modeCb.SelectedIndexChanged += (s, e) =>
+                        {
+                            bool isServer = modeCb.SelectedIndex == 0;
+                            // Disable host input when running as server; show local IP for convenience
+                            hostTb.Enabled = !isServer;
+                            if (isServer)
+                            {
+                                hostTb.Text = GetLocalIPAddress() ?? "localhost";
+                            }
+                        };
+
+                        // Initialize state
+                        if (modeCb.SelectedIndex == 0)
+                        {
+                            hostTb.Enabled = false;
+                            hostTb.Text = GetLocalIPAddress() ?? "localhost";
+                        }
+                    }
+
+                    if (actionBtn != null)
+                    {
+                        actionBtn.Click += (s, e) =>
+                        {
+                            var mode = tab.Controls["networkModeCb"] as ComboBox;
+                            var port = tab.Controls["networkPortTb"] as TextBox;
+                            var host = tab.Controls["networkHostTb"] as TextBox;
+                            var fileTb = tab.Controls["networkFileTb"] as TextBox;
+                            var keyTb = tab.Controls["networkKeyTb"] as TextBox;
+                            var algoCb = tab.Controls["networkAlgoCb"] as ComboBox;
+                            HandleNetworkAction(mode, port, host, fileTb, keyTb, algoCb, actionBtn);
+                        };
+                    }
+                }
+            }
+        }
+
+        // Helper: return first non-loopback IPv4 address or null
+        private string? GetLocalIPAddress()
+        {
+            try
+            {
+                var host = Dns.GetHostEntry(Dns.GetHostName());
+                var ip = host.AddressList.FirstOrDefault(a => a.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork && !IPAddress.IsLoopback(a));
+                if (ip != null)
+                    return ip.ToString();
+
+                // Fallback to loopback
+                return "127.0.0.1";
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private void BrowseSourceFile(TextBox tb)
+        {
+            using (var ofd = new OpenFileDialog())
+            {
+                ofd.Filter = "All files (*.*)|*.*";
+                if (ofd.ShowDialog() == DialogResult.OK)
+                {
+                    tb.Text = ofd.FileName;
+                }
+            }
+        }
+
+        private void BrowseOutputDirectory(TextBox tb)
+        {
+            using (var fbd = new FolderBrowserDialog())
+            {
+                if (fbd.ShowDialog() == DialogResult.OK)
+                {
+                    tb.Text = fbd.SelectedPath;
+                }
+            }
+        }
+
+        private void BrowseEncryptedFile(TextBox tb)
+        {
+            using (var ofd = new OpenFileDialog())
+            {
+                ofd.Filter = "Encrypted files (*.enc)|*.enc|All files (*.*)|*.*";
+                if (ofd.ShowDialog() == DialogResult.OK)
+                {
+                    tb.Text = ofd.FileName;
+                }
+            }
+        }
+
+        private void BrowseFileToSend(TextBox tb)
+        {
+            using (var ofd = new OpenFileDialog())
+            {
+                ofd.Filter = "All files (*.*)|*.*";
+                if (ofd.ShowDialog() == DialogResult.OK)
+                {
+                    tb.Text = ofd.FileName;
+                }
+            }
+        }
+
+        private void BrowseWatchDirectory(TextBox tb)
+        {
+            using (var fbd = new FolderBrowserDialog())
+            {
+                if (fbd.ShowDialog() == DialogResult.OK)
+                {
+                    tb.Text = fbd.SelectedPath;
+                }
+            }
+        }
+
+        private void EncryptFile(TextBox sourceTb, TextBox outputTb, TextBox keyTb, ComboBox algoCb)
+        {
+            try
+            {
+                if (sourceTb == null || outputTb == null || keyTb == null || algoCb == null)
+                    return;
+
+                if (string.IsNullOrWhiteSpace(sourceTb.Text) || !File.Exists(sourceTb.Text))
+                {
+                    MessageBox.Show("Please select a valid source file", "Error");
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(keyTb.Text))
+                {
+                    MessageBox.Show("Please enter an encryption key", "Error");
+                    return;
+                }
+
+                // Create output directory
+                Directory.CreateDirectory(outputTb.Text);
+
+                var method = algoCb.SelectedItem?.ToString() == "RC4" 
+                    ? CryptoService.EncryptionMethod.RC4 
+                    : CryptoService.EncryptionMethod.XTEA_CBC;
+
+                string outputFileName = $"{Path.GetFileNameWithoutExtension(sourceTb.Text)}.enc";
+                string outputPath = Path.Combine(outputTb.Text, outputFileName);
+
+                _fileEncryptionService.EncryptAndSaveFile(sourceTb.Text, outputPath, keyTb.Text, method);
+
+                UpdateStatusLabel(sourceTb, "File encrypted successfully!", System.Drawing.Color.Green);
+                UpdateLogsDisplay();
+                MessageBox.Show($"File encrypted successfully!\nOutput: {outputPath}", "Success");
+            }
+            catch (Exception ex)
+            {
+                _logger.Log($"Encryption UI error: {ex.Message}", LogLevel.Error);
+                UpdateStatusLabel(sourceTb, $"Error: {ex.Message}", System.Drawing.Color.Red);
+                UpdateLogsDisplay();
+                MessageBox.Show($"Error: {ex.Message}", "Error");
+            }
+        }
+
+        private void DecryptFile(TextBox sourceTb, TextBox outputTb, TextBox keyTb, ComboBox algoCb)
+        {
+            try
+            {
+                if (sourceTb == null || outputTb == null || keyTb == null || algoCb == null)
+                    return;
+
+                if (string.IsNullOrWhiteSpace(sourceTb.Text) || !File.Exists(sourceTb.Text))
+                {
+                    MessageBox.Show("Please select a valid encrypted file", "Error");
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(keyTb.Text))
+                {
+                    MessageBox.Show("Please enter the decryption key", "Error");
+                    return;
+                }
+
+                // Create output directory
+                Directory.CreateDirectory(outputTb.Text);
+
+                var method = algoCb.SelectedItem?.ToString() == "RC4" 
+                    ? CryptoService.EncryptionMethod.RC4 
+                    : CryptoService.EncryptionMethod.XTEA_CBC;
+
+                string outputFileName = $"decrypted_{Path.GetFileNameWithoutExtension(sourceTb.Text)}";
+                string outputPath = Path.Combine(outputTb.Text, outputFileName);
+
+                var metadata = _fileEncryptionService.DecryptAndSaveFile(sourceTb.Text, outputPath, keyTb.Text, method);
+
+                // Display metadata
+                var metadataTb = GetTabByName("decryptionTab")?.Controls["metadataTb"] as TextBox;
+                if (metadataTb != null)
+                {
+                    metadataTb.Text = metadata.ToJson();
+                }
+
+                UpdateStatusLabel(sourceTb, "File decrypted successfully!", System.Drawing.Color.Green);
+                UpdateLogsDisplay();
+                MessageBox.Show($"File decrypted successfully!\nOutput: {outputPath}", "Success");
+            }
+            catch (Exception ex)
+            {
+                _logger.Log($"Decryption UI error: {ex.Message}", LogLevel.Error);
+                UpdateStatusLabel(sourceTb, $"Error: {ex.Message}", System.Drawing.Color.Red);
+                UpdateLogsDisplay();
+                MessageBox.Show($"Error: {ex.Message}", "Error");
+            }
+        }
+
+        private void ToggleFSW(TextBox watchTb, TextBox outputTb, TextBox keyTb, ComboBox algoCb, Button toggleBtn)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(watchTb?.Text))
+                {
+                    MessageBox.Show("Please select a watch directory", "Error");
+                    return;
+                }
+
+                Directory.CreateDirectory(watchTb.Text);
+                Directory.CreateDirectory(outputTb.Text);
+
+                if (!_fswRunning)
+                {
+                    _fswService = new FileSystemWatcherService(_logger, _fileEncryptionService, outputTb.Text);
+                    _fswService.Start(watchTb.Text);
+                    _fswRunning = true;
+                    toggleBtn.Text = "Stop Watcher";
+                    UpdateFSWStatus(watchTb, "Running", System.Drawing.Color.Green);
+                }
+                else
+                {
+                    _fswService.Stop();
+                    _fswRunning = false;
+                    toggleBtn.Text = "Start Watcher";
+                    UpdateFSWStatus(watchTb, "Stopped", System.Drawing.Color.Red);
+                }
+
+                UpdateLogsDisplay();
+            }
+            catch (Exception ex)
+            {
+                _logger.Log($"FSW toggle error: {ex.Message}", LogLevel.Error);
+                UpdateLogsDisplay();
+                MessageBox.Show($"Error: {ex.Message}", "Error");
+            }
+        }
+
+        private void HandleNetworkAction(ComboBox modeCb, TextBox portTb, TextBox hostTb, TextBox fileTb, TextBox keyTb, ComboBox algoCb, Button actionBtn)
+        {
+            try
+            {
+                bool isServer = modeCb?.SelectedIndex == 0;
+
+                if (isServer)
+                {
+                    if (!_networkServerRunning)
+                    {
+                        if (!int.TryParse(portTb?.Text, out int port))
+                        {
+                            MessageBox.Show("Please enter a valid port number", "Error");
+                            return;
+                        }
+
+                        _networkService.StartServer(port);
+                        _networkServerRunning = true;
+                        actionBtn.Text = "Stop Server";
+                        UpdateNetworkStatus(actionBtn, "Server running", System.Drawing.Color.Green);
+                    }
+                    else
+                    {
+                        _networkService.StopServer();
+                        _networkServerRunning = false;
+                        actionBtn.Text = "Start Server";
+                        UpdateNetworkStatus(actionBtn, "Server stopped", System.Drawing.Color.Red);
+                    }
+                }
+                else
+                {
+                    if (string.IsNullOrWhiteSpace(fileTb?.Text) || !File.Exists(fileTb.Text))
+                    {
+                        MessageBox.Show("Please select a file to send", "Error");
+                        return;
+                    }
+
+                    if (!int.TryParse(portTb?.Text, out int port))
+                    {
+                        MessageBox.Show("Please enter a valid port number", "Error");
+                        return;
+                    }
+
+                    var method = algoCb?.SelectedItem?.ToString() == "RC4" 
+                        ? CryptoService.EncryptionMethod.RC4 
+                        : CryptoService.EncryptionMethod.XTEA_CBC;
+
+                    actionBtn.Enabled = false;
+                    _logger.Log($"Sending file: {fileTb.Text}", LogLevel.Info);
+
+                    Task.Run(async () =>
+                    {
+                        try
+                        {
+                            await _networkService.SendFileAsync(
+                                hostTb?.Text ?? "localhost",
+                                port,
+                                fileTb.Text,
+                                keyTb?.Text ?? "key",
+                                method,
+                                _cryptoService);
+
+                            this.Invoke(() =>
+                            {
+                                UpdateNetworkStatus(actionBtn, "File sent successfully", System.Drawing.Color.Green);
+                                actionBtn.Enabled = true;
+                                UpdateLogsDisplay();
+                            });
+                        }
+                        catch (Exception ex)
+                        {
+                            _logger.Log($"Send error: {ex.Message}", LogLevel.Error);
+                            this.Invoke(() =>
+                            {
+                                UpdateNetworkStatus(actionBtn, "Send failed", System.Drawing.Color.Red);
+                                actionBtn.Enabled = true;
+                                UpdateLogsDisplay();
+                                MessageBox.Show($"Error: {ex.Message}", "Error");
+                            });
+                        }
+                    });
+                }
+
+                UpdateLogsDisplay();
+            }
+            catch (Exception ex)
+            {
+                _logger.Log($"Network action error: {ex.Message}", LogLevel.Error);
+                UpdateLogsDisplay();
+                MessageBox.Show($"Error: {ex.Message}", "Error");
+            }
+        }
+
+        private void ClearLogs(TextBox tb)
+        {
+            if (tb != null)
+            {
+                tb.Clear();
+                _logger.ClearLogs();
+            }
+        }
+
+        private void UpdateLogsDisplay()
+        {
+            var tabControl = Controls.OfType<TabControl>().FirstOrDefault();
+            if (tabControl == null) return;
+
+            var logsTab = tabControl.TabPages.Cast<TabPage>().FirstOrDefault(t => t.Name == "logsTab");
+            if (logsTab == null) return;
+
+            var logsTb = logsTab.Controls["logsTb"] as TextBox;
+            if (logsTb == null) return;
+
+            var logs = _logger.GetLogs();
+            logsTb.Text = string.Join(Environment.NewLine, logs);
+            logsTb.SelectionStart = logsTb.Text.Length;
+            logsTb.ScrollToCaret();
+        }
+
+        private void UpdateStatusLabel(TextBox controlRelatedTo, string status, System.Drawing.Color color)
+        {
+            var tabControl = Controls.OfType<TabControl>().FirstOrDefault();
+            if (tabControl == null) return;
+
+            foreach (TabPage tab in tabControl.TabPages)
+            {
+                var statusLabel = tab.Controls.OfType<Label>()
+                    .FirstOrDefault(l => l.Name?.Contains("StatusLabel") == true);
+                if (statusLabel != null && tab.Contains(controlRelatedTo))
+                {
+                    statusLabel.Text = status;
+                    statusLabel.ForeColor = color;
+                    break;
+                }
+            }
+        }
+
+        private void UpdateFSWStatus(TextBox controlRelatedTo, string status, System.Drawing.Color color)
+        {
+            var tabControl = Controls.OfType<TabControl>().FirstOrDefault();
+            if (tabControl == null) return;
+
+            var fswTab = tabControl.TabPages.Cast<TabPage>().FirstOrDefault(t => t.Name == "fswTab");
+            if (fswTab == null) return;
+
+            var statusLabel = fswTab.Controls["fswStatusLabel"] as Label;
+            if (statusLabel != null)
+            {
+                statusLabel.Text = status;
+                statusLabel.ForeColor = color;
+            }
+        }
+
+        private void UpdateNetworkStatus(Button relatedButton, string status, System.Drawing.Color color)
+        {
+            var tabControl = Controls.OfType<TabControl>().FirstOrDefault();
+            if (tabControl == null) return;
+
+            var networkTab = tabControl.TabPages.Cast<TabPage>().FirstOrDefault(t => t.Name == "networkTab");
+            if (networkTab == null) return;
+
+            var statusLabel = networkTab.Controls["networkStatusLabel"] as Label;
+            if (statusLabel != null)
+            {
+                statusLabel.Text = status;
+                statusLabel.ForeColor = color;
+            }
+        }
+
+        private TabPage? GetTabByName(string name)
+        {
+            var tabControl = Controls.OfType<TabControl>().FirstOrDefault();
+            return tabControl?.TabPages.Cast<TabPage>().FirstOrDefault(t => t.Name == name);
+        }
+    }
+}

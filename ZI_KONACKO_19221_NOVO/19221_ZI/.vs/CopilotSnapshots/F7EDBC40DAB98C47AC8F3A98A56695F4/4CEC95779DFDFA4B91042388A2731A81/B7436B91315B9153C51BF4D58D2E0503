@@ -1,0 +1,75 @@
+﻿namespace _19221_ZI.Helpers
+{
+    /// <summary>
+    /// Configuration and helper methods
+    /// </summary>
+    public static class CryptoConfig
+    {
+        public const int DEFAULT_PORT = 9999;
+        public const string DEFAULT_ENCRYPTION_KEY = "MySecureKey123";
+        public const int KEY_SIZE = 16; // 128 bits for XTEA
+        public const int XTEA_BLOCK_SIZE = 8; // 64 bits
+        public const int XTEA_ROUNDS = 32;
+
+        public static string GetDesktopPath()
+        {
+            return Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+        }
+
+        public static string GetLogsDirectory()
+        {
+            return Path.Combine(GetDesktopPath(), "crypto_logs");
+        }
+
+        public static string GetEncryptedFilesDirectory()
+        {
+            return Path.Combine(GetDesktopPath(), "encrypted_files");
+        }
+
+        public static string GetDecryptedFilesDirectory()
+        {
+            return Path.Combine(GetDesktopPath(), "decrypted_files");
+        }
+
+        public static string GetWatchDirectory()
+        {
+            return Path.Combine(GetDesktopPath(), "watch");
+        }
+
+        /// <summary>
+        /// Validates encryption key format
+        /// </summary>
+        public static bool IsValidKey(string key)
+        {
+            return !string.IsNullOrWhiteSpace(key) && key.Length >= 8;
+        }
+
+        /// <summary>
+        /// Generates a random key of specified length
+        /// </summary>
+        public static string GenerateRandomKey(int length = 16)
+        {
+            const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+            var random = new Random();
+            return new string(Enumerable.Range(0, length)
+                .Select(_ => chars[random.Next(chars.Length)])
+                .ToArray());
+        }
+
+        /// <summary>
+        /// Formats file size for display
+        /// </summary>
+        public static string FormatFileSize(long bytes)
+        {
+            string[] sizes = { "B", "KB", "MB", "GB" };
+            double len = bytes;
+            int order = 0;
+            while (len >= 1024 && order < sizes.Length - 1)
+            {
+                order++;
+                len = len / 1024;
+            }
+            return $"{len:0.##} {sizes[order]}";
+        }
+    }
+}

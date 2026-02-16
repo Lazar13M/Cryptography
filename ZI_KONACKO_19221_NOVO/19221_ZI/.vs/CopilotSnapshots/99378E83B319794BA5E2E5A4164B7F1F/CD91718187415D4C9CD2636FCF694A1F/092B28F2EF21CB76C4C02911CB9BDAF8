@@ -1,0 +1,122 @@
+﻿namespace _19221_ZI.Services
+{
+    /// <summary>
+    /// Main encryption/decryption service
+    /// </summary>
+    public class CryptoService
+    {
+        private readonly ILogger _logger;
+
+        public CryptoService(ILogger logger)
+        {
+            _logger = logger;
+        }
+
+        public enum EncryptionMethod
+        {
+            RC4,
+            XTEA_CBC
+        }
+
+        /// <summary>
+        /// Encrypts file using selected algorithm
+        /// </summary>
+        public byte[] EncryptFile(byte[] data, string key, EncryptionMethod method, out string? iv)
+        {
+            iv = null;
+
+            try
+            {
+                switch (method)
+                {
+                    case EncryptionMethod.RC4:
+                        _logger.Log($"Encrypting with RC4...");
+                        byte[] keyBytes = DeriveKey(key, 16);
+                        var rc4 = new Cryptography.RC4(keyBytes);
+                        return rc4.Encrypt(data);
+
+                    case EncryptionMethod.XTEA_CBC:
+                        _logger.Log($"Encrypting with XTEA-CBC...");
+                        keyBytes = DeriveKey(key, 16); // 128-bit key
+                        var xtea = new Cryptography.XTEA(keyBytes);
+                        var cbc = new Cryptography.CBCMode(xtea);
+                        iv = Convert.ToBase64String(cbc.IV);
+                        return cbc.Encrypt(data);
+
+                    default:
+                        throw new NotSupportedException($"Encryption method {method} is not supported");
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.Log($"Encryption error: {ex.Message}", LogLevel.Error);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Decrypts file using selected algorithm
+        /// </summary>
+        public byte[] DecryptFile(byte[] encryptedData, string key, EncryptionMethod method, string? iv = null)
+        {
+            try
+            {
+                switch (method)
+                {
+                    case EncryptionMethod.RC4:
+                        _logger.Log($"Decrypting with RC4...");
+                        byte[] keyBytes = DeriveKey(key, 16);
+                        var rc4 = new Cryptography.RC4(keyBytes);
+                        return rc4.Decrypt(encryptedData);
+
+                    case EncryptionMethod.XTEA_CBC:
+                        _logger.Log($"Decrypting with XTEA-CBC...");
+                        keyBytes = DeriveKey(key, 16);
+                        var xtea = new Cryptography.XTEA(keyBytes);
+                        byte[] ivBytes = string.IsNullOrEmpty(iv) ? new byte[8] : Convert.FromBase64String(iv);
+                        var cbc = new Cryptography.CBCMode(xtea, ivBytes);
+                        return cbc.Decrypt(encryptedData);
+
+                    default:
+                        throw new NotSupportedException($"Encryption method {method} is not supported");
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.Log($"Decryption error: {ex.Message}", LogLevel.Error);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Derives key from password using SHA-256
+        /// </summary>
+        private byte[] DeriveKey(string password, int keySize)
+        {
+            using (var sha256 = System.Security.Cryptography.SHA256.Create())
+            {
+                byte[] hash = sha256.ComputeHash(System.Text.Encoding.UTF8.GetBytes(password));
+                byte[] key = new byte[keySize];
+                Array.Copy(hash, key, Math.Min(hash.Length, keySize));
+                return key;
+            }
+        }
+
+        /// <summary>
+        /// Computes BLAKE hash of data
+        /// </summary>
+        public string ComputeHash(byte[] data)
+        {
+            try
+            {
+                _logger.Log("Computing BLAKE hash...");
+                return Cryptography.BLAKEHash.HashToHex(data);
+            }
+            catch (Exception ex)
+            {
+                _logger.Log($"Hash computation error: {ex.Message}", LogLevel.Error);
+                throw;
+            }
+        }
+    }
+}

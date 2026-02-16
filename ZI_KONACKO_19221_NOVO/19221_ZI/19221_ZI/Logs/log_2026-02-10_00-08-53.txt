@@ -1,0 +1,41 @@
+[2026-02-10 00:09:14] [Info] Starting decryption of file: D:\ZI\19221_ZI\19221_ZI\Files\Encrypted\ENC_test.txt.enc
+[2026-02-10 00:09:14] [Info] Metadata read: test.txt, Size: 14 bytes
+[2026-02-10 00:09:14] [Info] Decrypting with RC4...
+[2026-02-10 00:09:14] [Info] File decrypted: 14 bytes
+[2026-02-10 00:09:14] [Info] Computing BLAKE hash...
+[2026-02-10 00:09:14] [Success] Hash verification: PASSED
+[2026-02-10 00:09:14] [Success] Decrypted file saved: D:\ZI\19221_ZI\19221_ZI\Files\Decrypted\DEC_test.txt
+[2026-02-10 00:10:07] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-10 00:10:07] [Success] SERVER STARTED on port 9999
+[2026-02-10 00:10:07] [Info] Decryption Key: MySecretKey2025
+[2026-02-10 00:10:07] [Info] Hash Verification: BLAKE-256
+[2026-02-10 00:10:07] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-10 00:11:39] [Info] ─────────────────────────────────────────
+[2026-02-10 00:11:39] [Info] CLIENT CONNECTED: 127.0.0.1:53199
+[2026-02-10 00:11:39] [Info] Receiving: test2.txt (1.46 KB)
+[2026-02-10 00:11:39] [Success] ✓ File received and saved
+[2026-02-10 00:11:39] [Info] Processing file with key: MySecretKey2025...
+[2026-02-10 00:11:39] [Info] Metadata: Algorithm=XTEA_CBC, HashAlgo=BLAKE
+[2026-02-10 00:11:39] [Info] Expected BLAKE Hash: c08735be1767db13...
+[2026-02-10 00:11:39] [Info] Decrypting with XTEA_CBC...
+[2026-02-10 00:11:39] [Info] Starting decryption of file: D:\ZI\19221_ZI\19221_ZI\Files\Received\ENC_test2.txt.enc
+[2026-02-10 00:11:39] [Info] Metadata read: test2.txt, Size: 1154 bytes
+[2026-02-10 00:11:39] [Info] Decrypting with XTEA-CBC...
+[2026-02-10 00:11:39] [Info] File decrypted: 1154 bytes
+[2026-02-10 00:11:39] [Info] Computing BLAKE hash...
+[2026-02-10 00:11:39] [Success] Hash verification: PASSED
+[2026-02-10 00:11:39] [Success] Decrypted file saved: D:\ZI\19221_ZI\19221_ZI\Files\Decrypted\DEC_test2.txt
+[2026-02-10 00:11:39] [Info] Verifying BLAKE hash...
+[2026-02-10 00:11:39] [Info] Actual BLAKE Hash:   c08735be1767db13...
+[2026-02-10 00:11:39] [Success] ✓ BLAKE HASH VERIFICATION PASSED!
+[2026-02-10 00:11:39] [Success] ✓ File decrypted and verified: D:\ZI\19221_ZI\19221_ZI\Files\Decrypted\DEC_test2.txt
+[2026-02-10 00:11:46] [Success] Response: OK
+[2026-02-10 00:11:46] [Info] ─────────────────────────────────────────
+[2026-02-10 00:12:08] [Info] Starting decryption of file: D:\ZI\19221_ZI\19221_ZI\Files\Encrypted\ENC_test2.txt.enc
+[2026-02-10 00:12:08] [Info] Metadata read: test2.txt, Size: 1154 bytes
+[2026-02-10 00:12:08] [Info] Decrypting with XTEA-CBC...
+[2026-02-10 00:12:08] [Info] File decrypted: 1154 bytes
+[2026-02-10 00:12:08] [Info] Computing BLAKE hash...
+[2026-02-10 00:12:08] [Success] Hash verification: PASSED
+[2026-02-10 00:12:08] [Success] Decrypted file saved: D:\ZI\19221_ZI\19221_ZI\Files\Decrypted\DEC_test2.txt
+[2026-02-10 00:12:20] [Success] SERVER STOPPED

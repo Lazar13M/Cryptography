@@ -1,0 +1,237 @@
+﻿using _19221_ZI.Helpers;
+using System.Net;
+using System.Net.Sockets;
+
+namespace _19221_ZI.Services
+{
+    public class NetworkService : IDisposable
+    {
+        private readonly ILogger _logger;
+        private readonly FileEncryptionService _encryptionService;
+        private TcpListener? _listener;
+        private CancellationTokenSource? _cancellationTokenSource;
+        private Task? _listenTask;
+        private bool _isDisposed = false;
+        private bool _isServerRunning = false;
+
+        // OVO JE NOVO: Ključ koji server koristi za automatsku dekripciju
+        // Server mora znati ključ unapred da bi mogao automatski da otključa fajl
+        public string CurrentDecryptionKey { get; set; } = "";
+
+        public event EventHandler<(string remoteAddress, string fileName)>? FileReceived;
+
+        public NetworkService(ILogger logger, FileEncryptionService encryptionService)
+        {
+            _logger = logger;
+            _encryptionService = encryptionService;
+        }
+
+        public void StartServer(int port, string decryptionKey)
+        {
+            if (_isServerRunning) return;
+
+            try
+            {
+                CurrentDecryptionKey = decryptionKey; // Pamtimo ključ koji je unet u formu
+                _listener = new TcpListener(IPAddress.Any, port);
+                _listener.Start();
+                _cancellationTokenSource = new CancellationTokenSource();
+                _isServerRunning = true;
+
+                _logger.Log($"Server started on port {port}. Auto-decrypt key set.", LogLevel.Success);
+                _listenTask = Task.Run(() => ListenForConnections(_cancellationTokenSource.Token), _cancellationTokenSource.Token);
+            }
+            catch (Exception ex)
+            {
+                _isServerRunning = false;
+                _logger.Log($"Server start error: {ex.Message}", LogLevel.Error);
+            }
+        }
+
+        public void StopServer()
+        {
+            if (!_isServerRunning) return;
+            _isServerRunning = false;
+            _cancellationTokenSource?.Cancel();
+            try { _listener?.Stop(); } catch { }
+            _logger.Log("Server stopped", LogLevel.Success);
+        }
+
+        private async Task ListenForConnections(CancellationToken cancellationToken)
+        {
+            while (!cancellationToken.IsCancellationRequested && _isServerRunning)
+            {
+                try
+                {
+                    var client = await _listener.AcceptTcpClientAsync(cancellationToken);
+                    _ = HandleClientAsync(client, cancellationToken);
+                }
+                catch { break; }
+            }
+        }
+
+        private async Task HandleClientAsync(TcpClient client, CancellationToken cancellationToken)
+        {
+            using (client)
+            using (var stream = client.GetStream())
+            {
+                try
+                {
+                    // 1. Čitanje dužine imena fajla
+                    byte[] nameLengthBytes = new byte[4];
+                    await stream.ReadExactlyAsync(nameLengthBytes, 0, 4, cancellationToken);
+                    int fileNameLength = BitConverter.ToInt32(nameLengthBytes, 0);
+
+                    // 2. Čitanje imena fajla
+                    byte[] fileNameBytes = new byte[fileNameLength];
+                    await stream.ReadExactlyAsync(fileNameBytes, 0, fileNameLength, cancellationToken);
+                    string fileName = System.Text.Encoding.UTF8.GetString(fileNameBytes);
+
+                    // 3. Čitanje veličine fajla (ovo je veličina kriptovanog paketa sa headerom)
+                    byte[] fileSizeBytes = new byte[8];
+                    await stream.ReadExactlyAsync(fileSizeBytes, 0, 8, cancellationToken);
+                    long fileSize = BitConverter.ToInt64(fileSizeBytes, 0);
+
+                    _logger.Log($"Receiving file stream: {fileName} ({CryptoConfig.FormatFileSize(fileSize)})");
+
+                    // 4. Čuvanje kriptovanog sadržaja u privremeni fajl
+                    string tempEncryptedPath = Path.Combine(Path.GetTempPath(), $"temp_net_{Guid.NewGuid()}.enc");
+
+                    using (var fileStream = new FileStream(tempEncryptedPath, FileMode.Create))
+                    {
+                        byte[] buffer = new byte[81920]; // 80 KB buffer
+                        long totalRead = 0;
+                        while (totalRead < fileSize)
+                        {
+                            int bytesToRead = (int)Math.Min(buffer.Length, fileSize - totalRead);
+                            int read = await stream.ReadAsync(buffer, 0, bytesToRead, cancellationToken);
+                            if (read == 0) break;
+                            await fileStream.WriteAsync(buffer, 0, read, cancellationToken);
+                            totalRead += read;
+                        }
+                    }
+
+                    _logger.Log("File received. Starting automatic verification and decryption...", LogLevel.Info);
+
+                    // 5. AUTOMATSKA DEKRIPCIJA (Ovo je zahtev iz zadatka)
+                    await ProcessReceivedFileAsync(fileName, tempEncryptedPath);
+
+                    // Slanje potvrde
+                    byte[] ack = System.Text.Encoding.UTF8.GetBytes("OK");
+                    await stream.WriteAsync(ack, 0, ack.Length, cancellationToken);
+                }
+                catch (Exception ex)
+                {
+                    _logger.Log($"Error handling client: {ex.Message}", LogLevel.Error);
+                }
+            }
+        }
+
+        private async Task ProcessReceivedFileAsync(string originalFileName, string tempEncryptedPath)
+        {
+            try
+            {
+                string desktopPath = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+
+                // Opciono: Sačuvaj i kriptovanu verziju kao dokaz
+                // string savedEncryptedPath = Path.Combine(desktopPath, "encrypted_" + originalFileName + ".enc");
+                // File.Copy(tempEncryptedPath, savedEncryptedPath, true);
+
+                // Putanja za finalni DEKRIPTOVAN fajl
+                // Dodajemo prefiks "received_" da ne pregazimo original ako testiraš na istoj mašini
+                string decryptedFileName = "received_" + originalFileName;
+                string outputDecryptedPath = Path.Combine(desktopPath, decryptedFileName);
+
+                _logger.Log($"Auto-decrypting using key: {CurrentDecryptionKey}...");
+
+                // Pozivamo servis koji:
+                // 1. Čita Metadata Header
+                // 2. Uzima Hash iz headera
+                // 3. Dekriptuje fajl
+                // 4. Računa novi Hash i poredi ga (Verifikacija)
+                // 5. Čuva čist fajl na disk
+
+                // Napomena: Algoritam se čita iz metadata, ali ovde moramo proslediti neki enum.
+                // Metoda DecryptAndSaveFile bi idealno trebala sama da parsira enum iz JSON-a.
+                // Ovde podrazumevamo da se koristi XTEA_CBC ili onaj koji je setovan.
+
+                await Task.Run(() => _encryptionService.DecryptAndSaveFile(
+                    tempEncryptedPath,
+                    outputDecryptedPath,
+                    CurrentDecryptionKey,
+                    CryptoService.EncryptionMethod.XTEA_CBC // Ovo servis koristi ako ne nađe u headeru, ali tvoj metadata ga ima
+                ));
+
+                _logger.Log($"SUCCESS! File verified and saved to Desktop: {decryptedFileName}", LogLevel.Success);
+
+                // Obriši privremeni fajl
+                if (File.Exists(tempEncryptedPath)) File.Delete(tempEncryptedPath);
+
+                FileReceived?.Invoke(this, ("Server (Auto-Decrypted)", decryptedFileName));
+            }
+            catch (Exception ex)
+            {
+                _logger.Log($"Auto-decryption FAILED: {ex.Message}. Check key or algorithm.", LogLevel.Error);
+            }
+        }
+
+        public async Task SendFileAsync(
+            string remoteHost,
+            int remotePort,
+            string sourceFilePath,
+            string encryptionKey,
+            CryptoService.EncryptionMethod encryptionMethod,
+            CryptoService cryptoService)
+        {
+            // Privremeni fajl gde će biti zapakovan (Header + Kriptovani podaci)
+            string tempEncryptedPath = Path.Combine(Path.GetTempPath(), $"temp_send_{Guid.NewGuid()}.enc");
+
+            try
+            {
+                _logger.Log($"Preparing file: Generating Metadata & Encrypting...");
+
+                // 1. Kriptujemo fajl lokalno -> Ovo kreira fajl sa Metadata Header-om!
+                _encryptionService.EncryptAndSaveFile(sourceFilePath, tempEncryptedPath, encryptionKey, encryptionMethod);
+
+                // 2. Čitamo taj gotov paket
+                byte[] fileBytesToSend = await File.ReadAllBytesAsync(tempEncryptedPath);
+                string fileName = Path.GetFileName(sourceFilePath);
+
+                using (TcpClient client = new TcpClient())
+                {
+                    await client.ConnectAsync(remoteHost, remotePort);
+                    using (NetworkStream stream = client.GetStream())
+                    {
+                        // Slanje imena fajla
+                        byte[] fileNameBytes = System.Text.Encoding.UTF8.GetBytes(fileName);
+                        await stream.WriteAsync(BitConverter.GetBytes(fileNameBytes.Length), 0, 4);
+                        await stream.WriteAsync(fileNameBytes, 0, fileNameBytes.Length);
+
+                        // Slanje veličine paketa
+                        await stream.WriteAsync(BitConverter.GetBytes((long)fileBytesToSend.Length), 0, 8);
+
+                        // Slanje samog paketa (Header + Data)
+                        await stream.WriteAsync(fileBytesToSend, 0, fileBytesToSend.Length);
+
+                        _logger.Log($"File sent successfully ({fileBytesToSend.Length} bytes).");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.Log($"Send error: {ex.Message}", LogLevel.Error);
+                throw;
+            }
+            finally
+            {
+                if (File.Exists(tempEncryptedPath)) File.Delete(tempEncryptedPath);
+            }
+        }
+
+        public void Dispose()
+        {
+            StopServer();
+            _cancellationTokenSource?.Dispose();
+        }
+    }
+}

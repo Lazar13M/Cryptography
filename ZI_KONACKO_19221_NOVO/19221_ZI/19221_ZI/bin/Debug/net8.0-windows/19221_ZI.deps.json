@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "19221_ZI/1.0.0": {
+        "runtime": {
+          "19221_ZI.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "19221_ZI/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

@@ -1,0 +1,18 @@
+[2026-02-10 17:29:41] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-10 17:29:41] [Success] SERVER STARTED on port 5000
+[2026-02-10 17:29:41] [Info] Decryption Key: MySecretKey2025
+[2026-02-10 17:29:41] [Info] Hash Verification: BLAKE-256
+[2026-02-10 17:29:41] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-10 17:29:56] [Info] ─────────────────────────────────────────
+[2026-02-10 17:29:56] [Info] CLIENT CONNECTED: 127.0.0.1:55479
+[2026-02-10 17:29:56] [Info] Receiving: test_podaci.txt.txt (1.62 KB)
+[2026-02-10 17:29:56] [Success] ✓ File received and saved
+[2026-02-10 17:29:56] [Info] Processing file with key: MySecretKey2025...
+[2026-02-10 17:29:57] [Warning] Warning: Could not read metadata: '0x05' is invalid after a single JSON value. Expected end of data. Path: $ | LineNumber: 0 | BytePositionInLine: 287.
+[2026-02-10 17:29:57] [Info] Decrypting with XTEA_CBC...
+[2026-02-10 17:29:57] [Info] Starting decryption of file: C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\Files\Received\ENC_test_podaci.txt.txt.enc
+[2026-02-10 17:29:57] [Error] Decryption error: '0x05' is invalid after a single JSON value. Expected end of data. Path: $ | LineNumber: 0 | BytePositionInLine: 287.
+[2026-02-10 17:29:57] [Error] ✗ Decryption FAILED: '0x05' is invalid after a single JSON value. Expected end of data. Path: $ | LineNumber: 0 | BytePositionInLine: 287.
+[2026-02-10 17:29:57] [Error] Response: ERROR:Decryption error: '0x05' is invalid after a single JSON value. Expected end of data. Path: $ | LineNumber: 0 | BytePositionInLine: 287.
+[2026-02-10 17:29:57] [Info] ─────────────────────────────────────────
+[2026-02-10 17:39:11] [Success] SERVER STOPPED

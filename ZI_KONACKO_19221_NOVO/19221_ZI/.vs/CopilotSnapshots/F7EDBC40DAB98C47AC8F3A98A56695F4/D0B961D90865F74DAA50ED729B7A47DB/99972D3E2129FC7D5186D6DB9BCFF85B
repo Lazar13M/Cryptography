@@ -1,0 +1,224 @@
+﻿using System.Net;
+using System.Net.Sockets;
+
+namespace _19221_ZI.Services
+{
+    /// <summary>
+    /// Service for TCP socket communication
+    /// </summary>
+    public class NetworkService : IDisposable
+    {
+        private readonly ILogger _logger;
+        private readonly FileEncryptionService _encryptionService;
+        private TcpListener? _listener;
+        private CancellationTokenSource? _cancellationTokenSource;
+
+        public event EventHandler<(string remoteAddress, string fileName)>? FileReceived;
+
+        public NetworkService(ILogger logger, FileEncryptionService encryptionService)
+        {
+            _logger = logger;
+            _encryptionService = encryptionService;
+        }
+
+        public void StartServer(int port)
+        {
+            try
+            {
+                _listener = new TcpListener(IPAddress.Any, port);
+                _listener.Start();
+                _cancellationTokenSource = new CancellationTokenSource();
+
+                _logger.Log($"Network server started on port {port}", LogLevel.Success);
+
+                // Start listening for connections on a background thread
+                Task.Run(() => ListenForConnections(_cancellationTokenSource.Token));
+            }
+            catch (Exception ex)
+            {
+                _logger.Log($"Server start error: {ex.Message}", LogLevel.Error);
+            }
+        }
+
+        public void StopServer()
+        {
+            try
+            {
+                _cancellationTokenSource?.Cancel();
+                _listener?.Stop();
+                _logger.Log("Network server stopped", LogLevel.Success);
+            }
+            catch (Exception ex)
+            {
+                _logger.Log($"Server stop error: {ex.Message}", LogLevel.Error);
+            }
+        }
+
+        private async Task ListenForConnections(CancellationToken cancellationToken)
+        {
+            try
+            {
+                while (!cancellationToken.IsCancellationRequested && _listener != null)
+                {
+                    var client = await _listener.AcceptTcpClientAsync(cancellationToken);
+                    _logger.Log($"Client connected: {client.Client.RemoteEndPoint}");
+
+                    // Handle client on a background thread
+                    _ = HandleClientAsync(client, cancellationToken);
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // Expected when stopping
+            }
+            catch (Exception ex)
+            {
+                _logger.Log($"Listen error: {ex.Message}", LogLevel.Error);
+            }
+        }
+
+        private async Task HandleClientAsync(TcpClient client, CancellationToken cancellationToken)
+        {
+            try
+            {
+                using (client)
+                {
+                    using (var stream = client.GetStream())
+                    {
+                        // Read file name length
+                        byte[] nameLengthBytes = new byte[4];
+                        await stream.ReadExactlyAsync(nameLengthBytes, 0, 4, cancellationToken);
+                        int fileNameLength = BitConverter.ToInt32(nameLengthBytes, 0);
+
+                        // Read file name
+                        byte[] fileNameBytes = new byte[fileNameLength];
+                        await stream.ReadExactlyAsync(fileNameBytes, 0, fileNameLength, cancellationToken);
+                        string fileName = System.Text.Encoding.UTF8.GetString(fileNameBytes);
+
+                        // Read file size
+                        byte[] fileSizeBytes = new byte[8];
+                        await stream.ReadExactlyAsync(fileSizeBytes, 0, 8, cancellationToken);
+                        long fileSize = BitConverter.ToInt64(fileSizeBytes, 0);
+
+                        // Read hash length
+                        byte[] hashLengthBytes = new byte[4];
+                        await stream.ReadExactlyAsync(hashLengthBytes, 0, 4, cancellationToken);
+                        int hashLength = BitConverter.ToInt32(hashLengthBytes, 0);
+
+                        // Read hash
+                        byte[] hashBytes = new byte[hashLength];
+                        await stream.ReadExactlyAsync(hashBytes, 0, hashLength, cancellationToken);
+                        string sentHash = System.Text.Encoding.UTF8.GetString(hashBytes);
+
+                        _logger.Log($"Receiving file: {fileName} ({fileSize} bytes)");
+
+                        // Read encrypted data
+                        byte[] encryptedData = new byte[fileSize];
+                        await stream.ReadExactlyAsync(encryptedData, 0, (int)fileSize, cancellationToken);
+
+                        _logger.Log($"File received: {fileName}");
+
+                        // Process received file (decrypt, verify, save)
+                        await ProcessReceivedFileAsync(fileName, encryptedData, sentHash);
+
+                        // Send acknowledgment
+                        byte[] ack = System.Text.Encoding.UTF8.GetBytes("OK");
+                        await stream.WriteAsync(ack, 0, ack.Length, cancellationToken);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.Log($"Client handling error: {ex.Message}", LogLevel.Error);
+            }
+        }
+
+        private async Task ProcessReceivedFileAsync(string fileName, byte[] encryptedData, string sentHash)
+        {
+            try
+            {
+                // For demonstration, we'll save the encrypted file and log the verification
+                string receivedFilePath = Path.Combine(Path.GetTempPath(), $"received_{fileName}");
+                File.WriteAllBytes(receivedFilePath, encryptedData);
+
+                _logger.Log($"File saved to: {receivedFilePath}");
+                _logger.Log($"Received hash: {sentHash}", LogLevel.Success);
+
+                FileReceived?.Invoke(this, (((IPEndPoint?)_listener?.LocalEndpoint)?.Address.ToString() ?? "unknown", fileName));
+
+                await Task.CompletedTask;
+            }
+            catch (Exception ex)
+            {
+                _logger.Log($"File processing error: {ex.Message}", LogLevel.Error);
+            }
+        }
+
+        public async Task SendFileAsync(
+            string remoteHost,
+            int remotePort,
+            string filePath,
+            string encryptionKey,
+            CryptoService.EncryptionMethod encryptionMethod,
+            CryptoService cryptoService)
+        {
+            try
+            {
+                _logger.Log($"Connecting to {remoteHost}:{remotePort}...");
+
+                using (var client = new TcpClient())
+                {
+                    await client.ConnectAsync(remoteHost, remotePort);
+                    using (var stream = client.GetStream())
+                    {
+                        // Read and encrypt file
+                        byte[] fileData = File.ReadAllBytes(filePath);
+                        byte[] encryptedData = cryptoService.EncryptFile(fileData, encryptionKey, encryptionMethod, out string? iv);
+                        string hash = cryptoService.ComputeHash(fileData);
+
+                        string fileName = Path.GetFileName(filePath);
+
+                        // Send file name
+                        byte[] fileNameBytes = System.Text.Encoding.UTF8.GetBytes(fileName);
+                        byte[] nameLengthBytes = BitConverter.GetBytes(fileNameBytes.Length);
+                        await stream.WriteAsync(nameLengthBytes, 0, 4);
+                        await stream.WriteAsync(fileNameBytes, 0, fileNameBytes.Length);
+
+                        // Send file size
+                        byte[] fileSizeBytes = BitConverter.GetBytes((long)encryptedData.Length);
+                        await stream.WriteAsync(fileSizeBytes, 0, 8);
+
+                        // Send hash
+                        byte[] hashBytes = System.Text.Encoding.UTF8.GetBytes(hash);
+                        byte[] hashLengthBytes = BitConverter.GetBytes(hashBytes.Length);
+                        await stream.WriteAsync(hashLengthBytes, 0, 4);
+                        await stream.WriteAsync(hashBytes, 0, hashBytes.Length);
+
+                        // Send encrypted data
+                        await stream.WriteAsync(encryptedData, 0, encryptedData.Length);
+
+                        _logger.Log($"File sent: {fileName} (Hash: {hash})", LogLevel.Success);
+
+                        // Wait for acknowledgment
+                        byte[] ackBuffer = new byte[2];
+                        await stream.ReadExactlyAsync(ackBuffer, 0, 2);
+                        string ack = System.Text.Encoding.UTF8.GetString(ackBuffer);
+                        _logger.Log($"Server acknowledged: {ack}");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.Log($"Send file error: {ex.Message}", LogLevel.Error);
+                throw;
+            }
+        }
+
+        public void Dispose()
+        {
+            StopServer();
+            _cancellationTokenSource?.Dispose();
+            _listener?.Stop();
+        }
+    }
+}

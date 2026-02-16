@@ -1,0 +1,301 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|c:\\users\\mijov\\onedrive\\desktop\\zi_konacko_19221_novo\\19221_zi\\19221_zi\\services\\networkservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|solutionrelative:19221_zi\\services\\networkservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|c:\\users\\mijov\\onedrive\\desktop\\zi_konacko_19221_novo\\19221_zi\\19221_zi\\services\\logger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|solutionrelative:19221_zi\\services\\logger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|c:\\users\\mijov\\onedrive\\desktop\\zi_konacko_19221_novo\\19221_zi\\19221_zi\\services\\filesystemwatcherservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|solutionrelative:19221_zi\\services\\filesystemwatcherservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|c:\\users\\mijov\\onedrive\\desktop\\zi_konacko_19221_novo\\19221_zi\\19221_zi\\services\\fileencryptionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|solutionrelative:19221_zi\\services\\fileencryptionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|c:\\users\\mijov\\onedrive\\desktop\\zi_konacko_19221_novo\\19221_zi\\19221_zi\\services\\cryptoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|solutionrelative:19221_zi\\services\\cryptoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|c:\\users\\mijov\\onedrive\\desktop\\zi_konacko_19221_novo\\19221_zi\\19221_zi\\models\\filemetadata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|solutionrelative:19221_zi\\models\\filemetadata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|c:\\users\\mijov\\onedrive\\desktop\\zi_konacko_19221_novo\\19221_zi\\19221_zi\\helpers\\cryptoconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|solutionrelative:19221_zi\\helpers\\cryptoconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|c:\\users\\mijov\\onedrive\\desktop\\zi_konacko_19221_novo\\19221_zi\\19221_zi\\cryptography\\xtea.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|solutionrelative:19221_zi\\cryptography\\xtea.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|c:\\users\\mijov\\onedrive\\desktop\\zi_konacko_19221_novo\\19221_zi\\19221_zi\\cryptography\\rc4.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|solutionrelative:19221_zi\\cryptography\\rc4.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|c:\\users\\mijov\\onedrive\\desktop\\zi_konacko_19221_novo\\19221_zi\\19221_zi\\cryptography\\cbcmode.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|solutionrelative:19221_zi\\cryptography\\cbcmode.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|c:\\users\\mijov\\onedrive\\desktop\\zi_konacko_19221_novo\\19221_zi\\19221_zi\\cryptography\\blakehash.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|solutionrelative:19221_zi\\cryptography\\blakehash.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|c:\\users\\mijov\\onedrive\\desktop\\zi_konacko_19221_novo\\19221_zi\\19221_zi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|solutionrelative:19221_zi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|c:\\users\\mijov\\onedrive\\desktop\\zi_konacko_19221_novo\\19221_zi\\19221_zi\\form1.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}",
+      "RelativeMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|solutionrelative:19221_zi\\form1.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|c:\\users\\mijov\\onedrive\\desktop\\zi_konacko_19221_novo\\19221_zi\\19221_zi\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|solutionrelative:19221_zi\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|c:\\users\\mijov\\onedrive\\desktop\\zi_konacko_19221_novo\\19221_zi\\19221_zi\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|solutionrelative:19221_zi\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_zi\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{5FD23B16-9378-429F-927D-02597229C568}|19221_ZI\\19221_ZI.csproj|solutionrelative:19221_zi\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "NetworkService.cs",
+              "DocumentMoniker": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Services\\NetworkService.cs",
+              "RelativeDocumentMoniker": "19221_ZI\\Services\\NetworkService.cs",
+              "ToolTip": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Services\\NetworkService.cs",
+              "RelativeToolTip": "19221_ZI\\Services\\NetworkService.cs",
+              "ViewState": "AgIAAE0AAAAAAAAAAAAAAE8AAABaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-02T15:30:54.501Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "FileEncryptionService.cs",
+              "DocumentMoniker": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Services\\FileEncryptionService.cs",
+              "RelativeDocumentMoniker": "19221_ZI\\Services\\FileEncryptionService.cs",
+              "ToolTip": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Services\\FileEncryptionService.cs",
+              "RelativeToolTip": "19221_ZI\\Services\\FileEncryptionService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-02T15:30:33.611Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "CBCMode.cs",
+              "DocumentMoniker": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Cryptography\\CBCMode.cs",
+              "RelativeDocumentMoniker": "19221_ZI\\Cryptography\\CBCMode.cs",
+              "ToolTip": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Cryptography\\CBCMode.cs",
+              "RelativeToolTip": "19221_ZI\\Cryptography\\CBCMode.cs",
+              "ViewState": "AgIAAEUAAAAAAAAAAIBJwCkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-02T15:29:55.685Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Program.cs",
+              "RelativeDocumentMoniker": "19221_ZI\\Program.cs",
+              "ToolTip": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Program.cs",
+              "RelativeToolTip": "19221_ZI\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T13:20:22.281Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Form1.cs",
+              "DocumentMoniker": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Form1.cs",
+              "RelativeDocumentMoniker": "19221_ZI\\Form1.cs",
+              "ToolTip": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Form1.cs",
+              "RelativeToolTip": "19221_ZI\\Form1.cs",
+              "ViewState": "AgIAAEECAAAAAAAAAIBJwEMCAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-02T15:32:06.617Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CryptoConfig.cs",
+              "DocumentMoniker": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Helpers\\CryptoConfig.cs",
+              "RelativeDocumentMoniker": "19221_ZI\\Helpers\\CryptoConfig.cs",
+              "ToolTip": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Helpers\\CryptoConfig.cs",
+              "RelativeToolTip": "19221_ZI\\Helpers\\CryptoConfig.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-02T15:35:13.082Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FileSystemWatcherService.cs",
+              "DocumentMoniker": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Services\\FileSystemWatcherService.cs",
+              "RelativeDocumentMoniker": "19221_ZI\\Services\\FileSystemWatcherService.cs",
+              "ToolTip": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Services\\FileSystemWatcherService.cs",
+              "RelativeToolTip": "19221_ZI\\Services\\FileSystemWatcherService.cs",
+              "ViewState": "AgIAAIcAAAAAAAAAAAAAAJQAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-02T15:30:40.724Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "FileMetadata.cs",
+              "DocumentMoniker": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Models\\FileMetadata.cs",
+              "RelativeDocumentMoniker": "19221_ZI\\Models\\FileMetadata.cs",
+              "ToolTip": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Models\\FileMetadata.cs",
+              "RelativeToolTip": "19221_ZI\\Models\\FileMetadata.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-02T15:30:12.22Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CryptoService.cs",
+              "DocumentMoniker": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Services\\CryptoService.cs",
+              "RelativeDocumentMoniker": "19221_ZI\\Services\\CryptoService.cs",
+              "ToolTip": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Services\\CryptoService.cs",
+              "RelativeToolTip": "19221_ZI\\Services\\CryptoService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-02T15:30:19.924Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Logger.cs",
+              "DocumentMoniker": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Services\\Logger.cs",
+              "RelativeDocumentMoniker": "19221_ZI\\Services\\Logger.cs",
+              "ToolTip": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Services\\Logger.cs",
+              "RelativeToolTip": "19221_ZI\\Services\\Logger.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-02T15:30:24.511Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Form1.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Form1.Designer.cs",
+              "RelativeDocumentMoniker": "19221_ZI\\Form1.Designer.cs",
+              "ToolTip": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Form1.Designer.cs",
+              "RelativeToolTip": "19221_ZI\\Form1.Designer.cs",
+              "ViewState": "AgIAADEBAAAAAAAAAAAuwFYBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-02T15:31:19.018Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Form1.resx",
+              "DocumentMoniker": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Form1.resx",
+              "RelativeDocumentMoniker": "19221_ZI\\Form1.resx",
+              "ToolTip": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Form1.resx",
+              "RelativeToolTip": "19221_ZI\\Form1.resx",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2026-02-03T14:24:20.892Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "BLAKEHash.cs",
+              "DocumentMoniker": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Cryptography\\BLAKEHash.cs",
+              "RelativeDocumentMoniker": "19221_ZI\\Cryptography\\BLAKEHash.cs",
+              "ToolTip": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Cryptography\\BLAKEHash.cs",
+              "RelativeToolTip": "19221_ZI\\Cryptography\\BLAKEHash.cs",
+              "ViewState": "AgIAAIYAAAAAAAAAAIBJwIgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-02T15:30:06.841Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "XTEA.cs",
+              "DocumentMoniker": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Cryptography\\XTEA.cs",
+              "RelativeDocumentMoniker": "19221_ZI\\Cryptography\\XTEA.cs",
+              "ToolTip": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Cryptography\\XTEA.cs",
+              "RelativeToolTip": "19221_ZI\\Cryptography\\XTEA.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAABRwDAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-02T15:29:46.856Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "RC4.cs",
+              "DocumentMoniker": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Cryptography\\RC4.cs",
+              "RelativeDocumentMoniker": "19221_ZI\\Cryptography\\RC4.cs",
+              "ToolTip": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Cryptography\\RC4.cs",
+              "RelativeToolTip": "19221_ZI\\Cryptography\\RC4.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAABRwCIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-02T15:29:39.991Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Form1.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\mijov\\OneDrive\\Desktop\\ZI_KONACKO_19221_NOVO\\19221_ZI\\19221_ZI\\Form1.cs",
+              "RelativeDocumentMoniker": "19221_ZI\\Form1.cs",
+              "ToolTip": "D:\\ZI\\19221_ZI\\19221_ZI\\Form1.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-02T15:25:27.508Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

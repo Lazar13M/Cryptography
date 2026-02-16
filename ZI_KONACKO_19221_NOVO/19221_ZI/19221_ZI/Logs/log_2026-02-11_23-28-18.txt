@@ -1,0 +1,36 @@
+[2026-02-11 23:29:00] [Info] SENDING FILE TO SERVER
+[2026-02-11 23:29:00] [Info] Source: C:\Users\mijov\OneDrive\Pictures\Screenshots 1\Screenshot 2026-01-29 213413.png
+[2026-02-11 23:29:00] [Info] Server: 127.0.0.1:9999
+[2026-02-11 23:29:00] [Info] Algorithm: XTEA_CBC
+[2026-02-11 23:29:00] [Info] Hash: BLAKE-256
+[2026-02-11 23:29:00] [Info] Encrypting and generating BLAKE hash...
+[2026-02-11 23:29:00] [Info] Starting encryption of file: C:\Users\mijov\OneDrive\Pictures\Screenshots 1\Screenshot 2026-01-29 213413.png
+[2026-02-11 23:29:00] [Info] File read: 2729086 bytes
+[2026-02-11 23:29:00] [Info] Initializing XTEA + CBC pipeline...
+[2026-02-11 23:29:00] [Info] File encrypted: 2729088 bytes
+[2026-02-11 23:29:00] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 23:29:00] [Success] Hash computed: 429bc55efe9a2cb9acf4ecb1844141a2818e4f8620de147c934331180f18fc2b
+[2026-02-11 23:29:00] [Success] File saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Temp\SEND_4775e4ef-3202-4f3d-a113-6a1935b99b35.enc
+[2026-02-11 23:29:00] [Success] Encrypted copy: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted\ENC_Screenshot 2026-01-29 213413.png.enc
+[2026-02-11 23:29:00] [Info] Sending to server...
+[2026-02-11 23:29:00] [Success] Sent 2.60 MB
+[2026-02-11 23:29:00] [Info] Waiting for server response...
+[2026-02-11 23:29:06] [Success] Server confirmed decryption and hash verification!
+[2026-02-11 23:29:53] [Info] SENDING FILE TO SERVER
+[2026-02-11 23:29:53] [Info] Source: C:\Users\mijov\OneDrive\Pictures\Screenshots 1\Screenshot 2026-02-08 204210.png
+[2026-02-11 23:29:53] [Info] Server: 127.0.0.1:9999
+[2026-02-11 23:29:53] [Info] Algorithm: RC4
+[2026-02-11 23:29:53] [Info] Hash: BLAKE-256
+[2026-02-11 23:29:53] [Info] Encrypting and generating BLAKE hash...
+[2026-02-11 23:29:53] [Info] Starting encryption of file: C:\Users\mijov\OneDrive\Pictures\Screenshots 1\Screenshot 2026-02-08 204210.png
+[2026-02-11 23:29:53] [Info] File read: 93363 bytes
+[2026-02-11 23:29:53] [Info] Initializing RC4 engine...
+[2026-02-11 23:29:53] [Info] File encrypted: 93363 bytes
+[2026-02-11 23:29:53] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 23:29:53] [Success] Hash computed: 38557063798c1af82a4be1eaad998d54b75e1d26fd3911db0ef958791c3eac8a
+[2026-02-11 23:29:53] [Success] File saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Temp\SEND_358e13b2-1970-475c-ac24-4d0aa4f2573b.enc
+[2026-02-11 23:29:53] [Success] Encrypted copy: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted\ENC_Screenshot 2026-02-08 204210.png.enc
+[2026-02-11 23:29:53] [Info] Sending to server...
+[2026-02-11 23:29:53] [Success] Sent 91.51 KB
+[2026-02-11 23:29:53] [Info] Waiting for server response...
+[2026-02-11 23:29:55] [Success] Server confirmed decryption and hash verification!

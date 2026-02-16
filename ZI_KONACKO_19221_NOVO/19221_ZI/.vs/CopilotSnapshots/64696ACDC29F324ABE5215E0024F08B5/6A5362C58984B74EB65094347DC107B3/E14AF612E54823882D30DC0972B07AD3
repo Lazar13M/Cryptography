@@ -1,0 +1,145 @@
+﻿using _19221_ZI.Models;
+
+namespace _19221_ZI.Services
+{
+    /// <summary>
+    /// Service for file operations with encryption
+    /// </summary>
+    public class FileEncryptionService
+    {
+        private readonly CryptoService _cryptoService;
+        private readonly ILogger _logger;
+
+        public FileEncryptionService(CryptoService cryptoService, ILogger logger)
+        {
+            _cryptoService = cryptoService;
+            _logger = logger;
+        }
+
+        /// <summary>
+        /// Encrypts file and saves it with metadata header
+        /// </summary>
+        public void EncryptAndSaveFile(
+            string sourcePath,
+            string outputPath,
+            string key,
+            CryptoService.EncryptionMethod method)
+        {
+            try
+            {
+                _logger.Log($"Starting encryption of file: {sourcePath}");
+
+                // Read source file
+                byte[] fileData = File.ReadAllBytes(sourcePath);
+                _logger.Log($"File read: {fileData.Length} bytes");
+
+                // Encrypt data
+                byte[] encryptedData = _cryptoService.EncryptFile(fileData, key, method, out string? iv);
+                _logger.Log($"File encrypted: {encryptedData.Length} bytes");
+
+                // Compute hash of original data
+                string hash = _cryptoService.ComputeHash(fileData);
+                _logger.Log($"Hash computed: {hash}", LogLevel.Success);
+
+                // Create metadata
+                var metadata = FileMetadata.Create(
+                    sourcePath,
+                    method.ToString(),
+                    "BLAKE",
+                    hash,
+                    iv);
+
+                string metadataJson = metadata.ToJson();
+                byte[] metadataBytes = System.Text.Encoding.UTF8.GetBytes(metadataJson);
+
+                // Save encrypted file with metadata header
+                using (var fs = new FileStream(outputPath, FileMode.Create))
+                {
+                    // Write metadata length (4 bytes, big-endian)
+                    byte[] lengthBytes = BitConverter.GetBytes(metadataBytes.Length);
+                    if (BitConverter.IsLittleEndian)
+                        Array.Reverse(lengthBytes);
+                    fs.Write(lengthBytes, 0, 4);
+
+                    // Write metadata
+                    fs.Write(metadataBytes, 0, metadataBytes.Length);
+
+                    // Write encrypted data
+                    fs.Write(encryptedData, 0, encryptedData.Length);
+                }
+
+                _logger.Log($"File saved: {outputPath}", LogLevel.Success);
+            }
+            catch (Exception ex)
+            {
+                _logger.Log($"Encryption error: {ex.Message}", LogLevel.Error);
+                throw; 
+            }
+        }
+
+        /// <summary>
+        /// Decrypts file by reading metadata header
+        /// </summary>
+        public FileMetadata DecryptAndSaveFile(
+            string encryptedPath,
+            string outputPath,
+            string key,
+            CryptoService.EncryptionMethod method)
+        {
+            try
+            {
+                _logger.Log($"Starting decryption of file: {encryptedPath}");
+
+                using (var fs = new FileStream(encryptedPath, FileMode.Open))
+                {
+                    // Read metadata length
+                    byte[] lengthBytes = new byte[4];
+                    fs.Read(lengthBytes, 0, 4);
+                    if (BitConverter.IsLittleEndian)
+                        Array.Reverse(lengthBytes);
+                    int metadataLength = BitConverter.ToInt32(lengthBytes, 0);
+
+                    // Read metadata
+                    byte[] metadataBytes = new byte[metadataLength];
+                    fs.Read(metadataBytes, 0, metadataLength);
+                    string metadataJson = System.Text.Encoding.UTF8.GetString(metadataBytes);
+                    var metadata = FileMetadata.FromJson(metadataJson);
+
+                    _logger.Log($"Metadata read: {metadata.FileName}, Size: {metadata.FileSize} bytes");
+
+                    // Read encrypted data
+                    byte[] encryptedData = new byte[fs.Length - fs.Position];
+                    fs.Read(encryptedData, 0, encryptedData.Length);
+
+                    // Decrypt
+                    byte[] decryptedData = _cryptoService.DecryptFile(encryptedData, key, method, metadata.IV);
+                    _logger.Log($"File decrypted: {decryptedData.Length} bytes");
+
+                    // Verify hash
+                    string computedHash = _cryptoService.ComputeHash(decryptedData);
+                    bool hashMatches = computedHash == metadata.Hash;
+                    
+                    if (hashMatches)
+                    {
+                        _logger.Log($"Hash verification: PASSED", LogLevel.Success);
+                    }
+                    else
+                    {
+                        _logger.Log($"Hash verification: FAILED! Expected: {metadata.Hash}, Got: {computedHash}", LogLevel.Warning);
+                    }
+
+                    // Save decrypted file
+                    File.WriteAllBytes(outputPath, decryptedData);
+                    _logger.Log($"Decrypted file saved: {outputPath}", LogLevel.Success);
+
+                    return metadata;
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.Log($"Decryption error: {ex.Message}", LogLevel.Error);
+                throw;
+            }
+        }
+    }
+}

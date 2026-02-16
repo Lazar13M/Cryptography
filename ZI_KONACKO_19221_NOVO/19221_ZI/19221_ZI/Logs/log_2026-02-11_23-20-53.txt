@@ -1,0 +1,52 @@
+[2026-02-11 23:20:55] [Info] FSW configured: OutputDir=C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted, Algorithm=XTEA_CBC
+[2026-02-11 23:20:55] [Success] File System Watcher started for: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Watch
+[2026-02-11 23:20:55] [Info] FSW output: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted, Key: MySecretKey2025, Algorithm: XTEA_CBC
+[2026-02-11 23:21:21] [Info] New file detected: Treca Faza.docx
+[2026-02-11 23:21:23] [Info] Encoding file: Treca Faza.docx with XTEA_CBC
+[2026-02-11 23:21:23] [Info] Starting encryption of file: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Watch\Treca Faza.docx
+[2026-02-11 23:21:23] [Info] File read: 2693333 bytes
+[2026-02-11 23:21:23] [Info] Initializing XTEA + CBC pipeline...
+[2026-02-11 23:21:23] [Info] File encrypted: 2693336 bytes
+[2026-02-11 23:21:23] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 23:21:23] [Success] Hash computed: b907a1678285d70eacde9f28c94e479efc61f6663a4e23a8c941875ccdf5cde2
+[2026-02-11 23:21:24] [Success] File saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted\ENC_Treca Faza.docx.enc
+[2026-02-11 23:21:24] [Success] File auto-encrypted: ENC_Treca Faza.docx.enc
+[2026-02-11 23:24:22] [Info] Starting encryption of file: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Original\Druga Faza.docx
+[2026-02-11 23:24:22] [Info] File read: 2693283 bytes
+[2026-02-11 23:24:22] [Info] Initializing XTEA + CBC pipeline...
+[2026-02-11 23:24:22] [Info] File encrypted: 2693288 bytes
+[2026-02-11 23:24:22] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 23:24:23] [Success] Hash computed: d6724b63f5849d64631f20efa026d98e36ba73ec7d845c0ea12e45e512002ccf
+[2026-02-11 23:24:23] [Success] File saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted\ENC_Druga Faza.docx.enc
+[2026-02-11 23:25:03] [Info] Starting encryption of file: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Original\test.txt
+[2026-02-11 23:25:03] [Info] File read: 14 bytes
+[2026-02-11 23:25:03] [Info] Initializing RC4 engine...
+[2026-02-11 23:25:03] [Info] File encrypted: 14 bytes
+[2026-02-11 23:25:03] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 23:25:03] [Success] Hash computed: c4f6a4e3f62216c3538e4325c1654353c10ee6083bd8589cbb08d46ce19b6c9f
+[2026-02-11 23:25:03] [Success] File saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted\ENC_test.txt.enc
+[2026-02-11 23:25:25] [Info] Starting decryption of file: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted\ENC_test.txt.enc
+[2026-02-11 23:25:25] [Info] Metadata read: test.txt, Size: 14 bytes
+[2026-02-11 23:25:25] [Info] File decrypted: 14 bytes
+[2026-02-11 23:25:25] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 23:25:25] [Success] Hash verification: PASSED
+[2026-02-11 23:25:25] [Success] Decrypted file saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_test.txt
+[2026-02-11 23:25:34] [Info] Starting decryption of file: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted\ENC_Druga Faza.docx.enc
+[2026-02-11 23:25:34] [Info] Metadata read: Druga Faza.docx, Size: 2693283 bytes
+[2026-02-11 23:25:34] [Info] File decrypted: 2693283 bytes
+[2026-02-11 23:25:34] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 23:25:34] [Success] Hash verification: PASSED
+[2026-02-11 23:25:34] [Success] Decrypted file saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_Druga Faza.docx
+[2026-02-11 23:26:41] [Info] Starting decryption of file: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted\ENC_jonkler_toothless.png.enc
+[2026-02-11 23:26:41] [Info] Metadata read: jonkler_toothless.png, Size: 93794 bytes
+[2026-02-11 23:26:41] [Info] File decrypted: 93794 bytes
+[2026-02-11 23:26:41] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 23:26:41] [Success] Hash verification: PASSED
+[2026-02-11 23:26:41] [Success] Decrypted file saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_jonkler_toothless.png
+[2026-02-11 23:26:48] [Info] Starting decryption of file: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted\ENC_Druga Faza.docx.enc
+[2026-02-11 23:26:48] [Info] Metadata read: Druga Faza.docx, Size: 2693283 bytes
+[2026-02-11 23:26:48] [Info] File decrypted: 2693283 bytes
+[2026-02-11 23:26:48] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 23:26:48] [Success] Hash verification: PASSED
+[2026-02-11 23:26:48] [Success] Decrypted file saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_Druga Faza.docx
+[2026-02-11 23:27:15] [Success] File System Watcher stopped

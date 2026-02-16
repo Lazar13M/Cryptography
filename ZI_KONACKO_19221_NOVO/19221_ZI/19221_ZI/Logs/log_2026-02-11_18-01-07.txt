@@ -1,0 +1,86 @@
+[2026-02-11 18:01:18] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-11 18:01:18] [Success] SERVER STARTED on port 9999
+[2026-02-11 18:01:18] [Info] Decryption Key: MySecretKey2025
+[2026-02-11 18:01:18] [Info] Hash Verification: BLAKE-256
+[2026-02-11 18:01:18] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-11 18:01:22] [Info] ─────────────────────────────────────────
+[2026-02-11 18:01:22] [Info] CLIENT CONNECTED: 127.0.0.1:65447
+[2026-02-11 18:01:22] [Info] Receiving: xtea.txt (1.30 KB)
+[2026-02-11 18:01:22] [Success] ✓ File received and saved
+[2026-02-11 18:01:22] [Info] Processing file with key: MySecretKey2025...
+[2026-02-11 18:01:22] [Info] Metadata: Algorithm=XTEA_CBC, HashAlgo=BLAKE
+[2026-02-11 18:01:22] [Info] Expected BLAKE Hash: 01c6b832cccc7c1e...
+[2026-02-11 18:01:22] [Info] Decrypting with XTEA_CBC...
+[2026-02-11 18:01:22] [Info] Starting decryption of file: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Received\ENC_xtea.txt.enc
+[2026-02-11 18:01:22] [Info] Metadata read: xtea.txt, Size: 1026 bytes
+[2026-02-11 18:01:22] [Info] File decrypted: 1026 bytes
+[2026-02-11 18:01:22] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 18:01:22] [Success] Hash verification: PASSED
+[2026-02-11 18:01:22] [Success] Decrypted file saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_xtea.txt
+[2026-02-11 18:01:22] [Info] Verifying BLAKE hash...
+[2026-02-11 18:01:22] [Info] Actual BLAKE Hash:   01c6b832cccc7c1e...
+[2026-02-11 18:01:22] [Success] ✓ BLAKE HASH VERIFICATION PASSED!
+[2026-02-11 18:01:22] [Success] ✓ File decrypted and verified: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_xtea.txt
+[2026-02-11 18:01:23] [Success] Response: OK
+[2026-02-11 18:01:23] [Info] ─────────────────────────────────────────
+[2026-02-11 18:01:28] [Info] ─────────────────────────────────────────
+[2026-02-11 18:01:28] [Info] CLIENT CONNECTED: 127.0.0.1:65448
+[2026-02-11 18:01:28] [Info] Receiving: rca.txt (3.19 KB)
+[2026-02-11 18:01:28] [Success] ✓ File received and saved
+[2026-02-11 18:01:28] [Info] Processing file with key: MySecretKey2025...
+[2026-02-11 18:01:28] [Info] Metadata: Algorithm=RC4, HashAlgo=BLAKE
+[2026-02-11 18:01:28] [Info] Expected BLAKE Hash: 51aed586c8b956c0...
+[2026-02-11 18:01:28] [Info] Decrypting with RC4...
+[2026-02-11 18:01:28] [Info] Starting decryption of file: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Received\ENC_rca.txt.enc
+[2026-02-11 18:01:28] [Info] Metadata read: rca.txt, Size: 2983 bytes
+[2026-02-11 18:01:28] [Info] File decrypted: 2983 bytes
+[2026-02-11 18:01:28] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 18:01:28] [Success] Hash verification: PASSED
+[2026-02-11 18:01:28] [Success] Decrypted file saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_rca.txt
+[2026-02-11 18:01:28] [Info] Verifying BLAKE hash...
+[2026-02-11 18:01:28] [Info] Actual BLAKE Hash:   51aed586c8b956c0...
+[2026-02-11 18:01:28] [Success] ✓ BLAKE HASH VERIFICATION PASSED!
+[2026-02-11 18:01:28] [Success] ✓ File decrypted and verified: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_rca.txt
+[2026-02-11 18:01:29] [Success] Response: OK
+[2026-02-11 18:01:29] [Info] ─────────────────────────────────────────
+[2026-02-11 18:01:32] [Info] ─────────────────────────────────────────
+[2026-02-11 18:01:32] [Info] CLIENT CONNECTED: 127.0.0.1:65449
+[2026-02-11 18:01:32] [Info] Receiving: IMG_9734.mov (6.19 MB)
+[2026-02-11 18:01:32] [Success] ✓ File received and saved
+[2026-02-11 18:01:32] [Info] Processing file with key: MySecretKey2025...
+[2026-02-11 18:01:32] [Info] Metadata: Algorithm=RC4, HashAlgo=BLAKE
+[2026-02-11 18:01:32] [Info] Expected BLAKE Hash: 1835dfb1e7049bca...
+[2026-02-11 18:01:32] [Info] Decrypting with RC4...
+[2026-02-11 18:01:32] [Info] Starting decryption of file: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Received\ENC_IMG_9734.mov.enc
+[2026-02-11 18:01:32] [Info] Metadata read: IMG_9734.mov, Size: 6486301 bytes
+[2026-02-11 18:01:32] [Info] File decrypted: 6486301 bytes
+[2026-02-11 18:01:32] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 18:01:32] [Success] Hash verification: PASSED
+[2026-02-11 18:01:32] [Success] Decrypted file saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_IMG_9734.mov
+[2026-02-11 18:01:32] [Info] Verifying BLAKE hash...
+[2026-02-11 18:01:32] [Info] Actual BLAKE Hash:   1835dfb1e7049bca...
+[2026-02-11 18:01:32] [Success] ✓ BLAKE HASH VERIFICATION PASSED!
+[2026-02-11 18:01:32] [Success] ✓ File decrypted and verified: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_IMG_9734.mov
+[2026-02-11 18:01:34] [Success] Response: OK
+[2026-02-11 18:01:34] [Info] ─────────────────────────────────────────
+[2026-02-11 18:01:37] [Info] ─────────────────────────────────────────
+[2026-02-11 18:01:37] [Info] CLIENT CONNECTED: 127.0.0.1:65451
+[2026-02-11 18:01:37] [Info] Receiving: 2. kolokvijum.docx (500.93 KB)
+[2026-02-11 18:01:37] [Success] ✓ File received and saved
+[2026-02-11 18:01:37] [Info] Processing file with key: MySecretKey2025...
+[2026-02-11 18:01:37] [Info] Metadata: Algorithm=XTEA_CBC, HashAlgo=BLAKE
+[2026-02-11 18:01:37] [Info] Expected BLAKE Hash: 384ec1c41dd094bf...
+[2026-02-11 18:01:37] [Info] Decrypting with XTEA_CBC...
+[2026-02-11 18:01:37] [Info] Starting decryption of file: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Received\ENC_2. kolokvijum.docx.enc
+[2026-02-11 18:01:37] [Info] Metadata read: 2. kolokvijum.docx, Size: 512640 bytes
+[2026-02-11 18:01:37] [Info] File decrypted: 512640 bytes
+[2026-02-11 18:01:37] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 18:01:37] [Success] Hash verification: PASSED
+[2026-02-11 18:01:37] [Success] Decrypted file saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_2. kolokvijum.docx
+[2026-02-11 18:01:37] [Info] Verifying BLAKE hash...
+[2026-02-11 18:01:37] [Info] Actual BLAKE Hash:   384ec1c41dd094bf...
+[2026-02-11 18:01:37] [Success] ✓ BLAKE HASH VERIFICATION PASSED!
+[2026-02-11 18:01:37] [Success] ✓ File decrypted and verified: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_2. kolokvijum.docx
+[2026-02-11 18:01:38] [Success] Response: OK
+[2026-02-11 18:01:38] [Info] ─────────────────────────────────────────
+[2026-02-11 18:03:13] [Success] SERVER STOPPED

@@ -1,0 +1,59 @@
+[2026-02-11 18:18:47] [Info] Starting encryption of file: C:\Users\mijov\OneDrive\Desktop\jodza\IMG_9734.mov
+[2026-02-11 18:18:47] [Info] File read: 6486301 bytes
+[2026-02-11 18:18:47] [Info] Initializing XTEA + CBC pipeline...
+[2026-02-11 18:18:47] [Info] File encrypted: 6486304 bytes
+[2026-02-11 18:18:47] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 18:18:47] [Success] Hash computed: 1835dfb1e7049bca3e517207ca9e7988a2c764f1085a3e1410009a5bed6f6298
+[2026-02-11 18:18:47] [Success] File saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted\ENC_IMG_9734.mov.enc
+[2026-02-11 18:19:19] [Info] Starting decryption of file: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted\ENC_IMG_9734.mov.enc
+[2026-02-11 18:19:19] [Info] Metadata read: IMG_9734.mov, Size: 6486301 bytes
+[2026-02-11 18:19:19] [Info] File decrypted: 6486301 bytes
+[2026-02-11 18:19:19] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 18:19:19] [Success] Hash verification: PASSED
+[2026-02-11 18:19:19] [Success] Decrypted file saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_IMG_9734.mov
+[2026-02-11 18:19:30] [Info] Starting encryption of file: C:\Users\mijov\OneDrive\Desktop\jodza\IMG_9734.mov
+[2026-02-11 18:19:30] [Info] File read: 6486301 bytes
+[2026-02-11 18:19:30] [Info] Initializing XTEA + CBC pipeline...
+[2026-02-11 18:19:30] [Info] File encrypted: 6486304 bytes
+[2026-02-11 18:19:30] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 18:19:30] [Success] Hash computed: 1835dfb1e7049bca3e517207ca9e7988a2c764f1085a3e1410009a5bed6f6298
+[2026-02-11 18:19:30] [Success] File saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted\ENC_IMG_9734.mov.enc
+[2026-02-11 18:19:38] [Info] Starting encryption of file: C:\Users\mijov\OneDrive\Desktop\jodza\rca.txt
+[2026-02-11 18:19:38] [Info] File read: 2983 bytes
+[2026-02-11 18:19:38] [Info] Initializing XTEA + CBC pipeline...
+[2026-02-11 18:19:38] [Info] File encrypted: 2984 bytes
+[2026-02-11 18:19:38] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 18:19:38] [Success] Hash computed: 51aed586c8b956c0ed866d4a8a52bd4d451b796343ce209977d9c8b7a3a47b9d
+[2026-02-11 18:19:38] [Success] File saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted\ENC_rca.txt.enc
+[2026-02-11 18:19:41] [Info] Starting encryption of file: C:\Users\mijov\OneDrive\Desktop\jodza\rca.txt
+[2026-02-11 18:19:41] [Info] File read: 2983 bytes
+[2026-02-11 18:19:41] [Info] Initializing RC4 engine...
+[2026-02-11 18:19:41] [Info] File encrypted: 2983 bytes
+[2026-02-11 18:19:41] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 18:19:41] [Success] Hash computed: 51aed586c8b956c0ed866d4a8a52bd4d451b796343ce209977d9c8b7a3a47b9d
+[2026-02-11 18:19:41] [Success] File saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted\ENC_rca.txt.enc
+[2026-02-11 18:20:09] [Info] Starting decryption of file: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted\ENC_rca.txt.enc
+[2026-02-11 18:20:09] [Info] Metadata read: rca.txt, Size: 2983 bytes
+[2026-02-11 18:20:09] [Info] File decrypted: 2983 bytes
+[2026-02-11 18:20:09] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 18:20:09] [Success] Hash verification: PASSED
+[2026-02-11 18:20:09] [Success] Decrypted file saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_rca.txt
+[2026-02-11 18:20:29] [Info] Starting encryption of file: C:\Users\mijov\OneDrive\Desktop\jodza\xtea.txt
+[2026-02-11 18:20:29] [Info] File read: 1026 bytes
+[2026-02-11 18:20:29] [Info] Initializing XTEA + CBC pipeline...
+[2026-02-11 18:20:29] [Info] File encrypted: 1032 bytes
+[2026-02-11 18:20:29] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 18:20:29] [Success] Hash computed: 01c6b832cccc7c1eb8bf2d7cfbefa97ec48f8203a779a69ed297df4175314b34
+[2026-02-11 18:20:29] [Success] File saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted\ENC_xtea.txt.enc
+[2026-02-11 18:21:38] [Info] Starting decryption of file: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted\ENC_rca.txt.enc
+[2026-02-11 18:21:38] [Info] Metadata read: rca.txt, Size: 2983 bytes
+[2026-02-11 18:21:38] [Info] File decrypted: 2983 bytes
+[2026-02-11 18:21:38] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 18:21:38] [Success] Hash verification: PASSED
+[2026-02-11 18:21:38] [Success] Decrypted file saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_rca.txt
+[2026-02-11 18:22:19] [Info] Starting decryption of file: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted\ENC_xtea.txt.enc
+[2026-02-11 18:22:19] [Info] Metadata read: xtea.txt, Size: 1026 bytes
+[2026-02-11 18:22:19] [Info] File decrypted: 1026 bytes
+[2026-02-11 18:22:19] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 18:22:19] [Success] Hash verification: PASSED
+[2026-02-11 18:22:19] [Success] Decrypted file saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_xtea.txt

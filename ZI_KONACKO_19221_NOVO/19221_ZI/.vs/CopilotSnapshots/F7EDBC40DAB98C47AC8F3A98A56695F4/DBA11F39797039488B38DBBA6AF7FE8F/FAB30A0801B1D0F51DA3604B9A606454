@@ -1,0 +1,118 @@
+﻿namespace _19221_ZI.Cryptography
+{
+    /// <summary>
+    /// BLAKE hash function implementation (simplified for demonstration)
+    /// </summary>
+    public class BLAKEHash
+    {
+        // BLAKE constants
+        private static readonly ulong[] IV = new ulong[]
+        {
+            0x6a09e667f3bcc908, 0xbb67ae8584caa73b, 0x3c6ef372fe94f82b, 0xa54ff53a5f1d36f1,
+            0x510e527fade682d1, 0x9b05688c2b3e6c1f, 0x1f83d9abfb41bd6b, 0x5be0cd19137e2179
+        };
+
+        private static readonly ulong[] SIGMA = new ulong[]
+        {
+            0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8, 0x9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf,
+            0xe, 0xa, 0x4, 0x8, 0x9, 0xf, 0xd, 0x6, 0x1, 0xc, 0x0, 0xb, 0x5, 0xf, 0x8, 0x2
+        };
+
+        private static readonly ulong[] BLAKE_C = new ulong[]
+        {
+            0x243f6a8885a308d3, 0x13198a2e03707344, 0xa4093822299f31d0, 0x082efa98ec4e6c89,
+            0x452821e638d01377, 0xbe5466cf34e90c6c, 0xc0ac29b7c97c50dd, 0x3f84d5b5b5470917
+        };
+
+        public static byte[] Hash(byte[] input)
+        {
+            return HashInternal(input, 64); // 512-bit hash
+        }
+
+        public static string HashToHex(byte[] input)
+        {
+            byte[] hash = Hash(input);
+            return BitConverter.ToString(hash).Replace("-", "").ToLower();
+        }
+
+        public static string HashStringToHex(string input)
+        {
+            byte[] inputBytes = System.Text.Encoding.UTF8.GetBytes(input);
+            return HashToHex(inputBytes);
+        }
+
+        private static byte[] HashInternal(byte[] input, int hashSize)
+        {
+            // Create working variables
+            ulong[] h = new ulong[8];
+            Array.Copy(IV, h, 8);
+
+            ulong[] v = new ulong[16];
+
+            // Pre-processing: adding a '1' bit, pre-processing length, and padding
+            ulong messageLength = (ulong)input.Length * 8;
+            List<byte> paddedInput = new List<byte>(input);
+
+            // Add single '1' bit
+            paddedInput.Add(0x80);
+
+            // Add '0' padding until message length ≡ 448 (mod 512)
+            while ((paddedInput.Count * 8) % 1024 != 896)
+            {
+                paddedInput.Add(0x00);
+            }
+
+            // Append original length as 128-bit big-endian integer
+            byte[] lengthBytes = BitConverter.GetBytes(messageLength);
+            Array.Reverse(lengthBytes);
+            paddedInput.AddRange(lengthBytes);
+
+            // Process input in 1024-bit (128-byte) chunks
+            for (int chunkStart = 0; chunkStart < paddedInput.Count; chunkStart += 128)
+            {
+                // Create message schedule
+                ulong[] m = new ulong[16];
+                for (int i = 0; i < 16; i++)
+                {
+                    m[i] = BitConverter.ToUInt64(paddedInput.ToArray(), chunkStart + i * 8);
+                }
+
+                // Initialize working variables
+                for (int i = 0; i < 8; i++)
+                {
+                    v[i] = h[i];
+                    v[i + 8] = IV[i];
+                }
+
+                // Main loop (simplified)
+                for (int r = 0; r < 14; r++)
+                {
+                    v[0] = AddMod(v[0], v[4], m[(int)SIGMA[16 * r + 0]]);
+                    v[1] = AddMod(v[1], v[5], m[(int)SIGMA[16 * r + 1]]);
+                    v[2] = AddMod(v[2], v[6], m[(int)SIGMA[16 * r + 2]]);
+                    v[3] = AddMod(v[3], v[7], m[(int)SIGMA[16 * r + 3]]);
+                }
+
+                // Update hash
+                for (int i = 0; i < 8; i++)
+                {
+                    h[i] ^= v[i] ^ v[i + 8];
+                }
+            }
+
+            // Produce final hash
+            byte[] digest = new byte[hashSize / 8];
+            for (int i = 0; i < hashSize / 64; i++)
+            {
+                Array.Copy(BitConverter.GetBytes(h[i]), 0, digest, i * 8, 8);
+            }
+
+            return digest;
+        }
+
+        private static ulong AddMod(ulong a, ulong b, ulong c)
+        {
+            return a + b + c;
+        }
+    }
+}

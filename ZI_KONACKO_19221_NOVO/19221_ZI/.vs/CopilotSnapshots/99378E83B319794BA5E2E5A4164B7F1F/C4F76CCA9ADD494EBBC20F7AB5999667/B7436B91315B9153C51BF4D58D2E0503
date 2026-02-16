@@ -1,0 +1,141 @@
+﻿namespace _19221_ZI.Helpers
+{
+    /// <summary>
+    /// Global configuration constants and utility methods for cryptographic operations.
+    /// Centralizes paths, key sizes, and helper functions used throughout the application.
+    /// </summary>
+    public static class CryptoConfig
+    {
+        #region Network Configuration
+
+        /// <summary>Default TCP port for network communication (Server/Client).</summary>
+        public const int DEFAULT_PORT = 9999;
+
+        #endregion
+
+        #region Encryption Configuration
+
+        /// <summary>Default encryption key for demonstration purposes.</summary>
+        public const string DEFAULT_ENCRYPTION_KEY = "MySecureKey123";
+
+        /// <summary>XTEA key size in bytes (128 bits).</summary>
+        public const int KEY_SIZE = 16;
+
+        /// <summary>XTEA block size in bytes (64 bits).</summary>
+        public const int XTEA_BLOCK_SIZE = 8;
+
+        /// <summary>Number of rounds for XTEA encryption.</summary>
+        public const int XTEA_ROUNDS = 32;
+
+        #endregion
+
+        #region Directory Paths
+
+        /// <summary>
+        /// Gets the user's Desktop path.
+        /// </summary>
+        /// <returns>Full path to Desktop directory.</returns>
+        public static string GetDesktopPath()
+        {
+            return Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+        }
+
+        /// <summary>
+        /// Gets the directory path for storing application logs.
+        /// </summary>
+        /// <returns>Full path to crypto_logs directory on Desktop.</returns>
+        public static string GetLogsDirectory()
+        {
+            return Path.Combine(GetDesktopPath(), "crypto_logs");
+        }
+
+        /// <summary>
+        /// Gets the directory path for storing encrypted files.
+        /// </summary>
+        /// <returns>Full path to encrypted_files directory on Desktop.</returns>
+        public static string GetEncryptedFilesDirectory()
+        {
+            return Path.Combine(GetDesktopPath(), "encrypted_files");
+        }
+
+        /// <summary>
+        /// Gets the directory path for storing decrypted files.
+        /// </summary>
+        /// <returns>Full path to decrypted_files directory on Desktop.</returns>
+        public static string GetDecryptedFilesDirectory()
+        {
+            return Path.Combine(GetDesktopPath(), "decrypted_files");
+        }
+
+        /// <summary>
+        /// Gets the directory path for File System Watcher monitoring.
+        /// </summary>
+        /// <returns>Full path to watch directory on Desktop.</returns>
+        public static string GetWatchDirectory()
+        {
+            return Path.Combine(GetDesktopPath(), "watch");
+        }
+
+        #endregion
+
+        #region Key Validation
+
+        /// <summary>
+        /// Validates whether an encryption key meets minimum security requirements.
+        /// Requires non-null, non-empty string with at least 8 characters.
+        /// </summary>
+        /// <param name="key">The encryption key to validate.</param>
+        /// <returns>True if key is valid; otherwise false.</returns>
+        public static bool IsValidKey(string key)
+        {
+            return !string.IsNullOrWhiteSpace(key) && key.Length >= 8;
+        }
+
+        #endregion
+
+        #region Key Generation
+
+        /// <summary>
+        /// Generates a random cryptographic key of specified length.
+        /// Uses alphanumeric and special characters for stronger entropy.
+        /// </summary>
+        /// <param name="length">Desired key length in characters (default: 16).</param>
+        /// <returns>Randomly generated key string.</returns>
+        public static string GenerateRandomKey(int length = 16)
+        {
+            const string charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+            var random = new Random();
+
+            return new string(Enumerable.Range(0, length)
+                .Select(_ => charset[random.Next(charset.Length)])
+                .ToArray());
+        }
+
+        #endregion
+
+        #region Formatting Utilities
+
+        /// <summary>
+        /// Formats a byte count into human-readable file size (B, KB, MB, GB).
+        /// </summary>
+        /// <param name="bytes">Number of bytes to format.</param>
+        /// <returns>Formatted string (e.g., "1.5 MB").</returns>
+        public static string FormatFileSize(long bytes)
+        {
+            const double bytesPerUnit = 1024.0;
+            string[] units = { "B", "KB", "MB", "GB", "TB" };
+            double size = bytes;
+            int unitIndex = 0;
+
+            while (size >= bytesPerUnit && unitIndex < units.Length - 1)
+            {
+                size /= bytesPerUnit;
+                unitIndex++;
+            }
+
+            return $"{size:F2} {units[unitIndex]}";
+        }
+
+        #endregion
+    }
+}

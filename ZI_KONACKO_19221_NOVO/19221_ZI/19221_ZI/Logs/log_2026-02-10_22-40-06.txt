@@ -1,0 +1,46 @@
+[2026-02-10 22:40:31] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-10 22:40:31] [Success] SERVER STARTED on port 5000
+[2026-02-10 22:40:31] [Info] Decryption Key: MySecretKey2025
+[2026-02-10 22:40:31] [Info] Hash Verification: BLAKE-256
+[2026-02-10 22:40:31] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-10 22:40:36] [Info] ─────────────────────────────────────────
+[2026-02-10 22:40:36] [Info] CLIENT CONNECTED: 127.0.0.1:62927
+[2026-02-10 22:40:37] [Info] Receiving: jonkler_toothless.png (91.88 KB)
+[2026-02-10 22:40:37] [Success] ✓ File received and saved
+[2026-02-10 22:40:37] [Info] Processing file with key: MySecretKey2025...
+[2026-02-10 22:40:37] [Info] Metadata: Algorithm=RC4, HashAlgo=BLAKE
+[2026-02-10 22:40:37] [Info] Expected BLAKE Hash: 9ee7c0c1f626482f...
+[2026-02-10 22:40:37] [Info] Decrypting with RC4...
+[2026-02-10 22:40:37] [Info] Starting decryption of file: C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\Files\Received\ENC_jonkler_toothless.png.enc
+[2026-02-10 22:40:37] [Info] Metadata read: jonkler_toothless.png, Size: 93794 bytes
+[2026-02-10 22:40:37] [Info] File decrypted: 93794 bytes
+[2026-02-10 22:40:37] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-10 22:40:37] [Success] Hash verification: PASSED
+[2026-02-10 22:40:37] [Success] Decrypted file saved: C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\Files\Decrypted\DEC_jonkler_toothless.png
+[2026-02-10 22:40:37] [Info] Verifying BLAKE hash...
+[2026-02-10 22:40:37] [Info] Actual BLAKE Hash:   9ee7c0c1f626482f...
+[2026-02-10 22:40:37] [Success] ✓ BLAKE HASH VERIFICATION PASSED!
+[2026-02-10 22:40:37] [Success] ✓ File decrypted and verified: C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\Files\Decrypted\DEC_jonkler_toothless.png
+[2026-02-10 22:40:38] [Success] Response: OK
+[2026-02-10 22:40:38] [Info] ─────────────────────────────────────────
+[2026-02-10 22:40:48] [Info] ─────────────────────────────────────────
+[2026-02-10 22:40:48] [Info] CLIENT CONNECTED: 127.0.0.1:62928
+[2026-02-10 22:40:48] [Info] Receiving: minmax_alpha_beta.pdf (1009.94 KB)
+[2026-02-10 22:40:48] [Success] ✓ File received and saved
+[2026-02-10 22:40:48] [Info] Processing file with key: MySecretKey2025...
+[2026-02-10 22:40:48] [Info] Metadata: Algorithm=RC4, HashAlgo=BLAKE
+[2026-02-10 22:40:48] [Info] Expected BLAKE Hash: b880a0e37f503a03...
+[2026-02-10 22:40:48] [Info] Decrypting with RC4...
+[2026-02-10 22:40:48] [Info] Starting decryption of file: C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\Files\Received\ENC_minmax_alpha_beta.pdf.enc
+[2026-02-10 22:40:48] [Info] Metadata read: minmax_alpha_beta.pdf, Size: 1033883 bytes
+[2026-02-10 22:40:48] [Info] File decrypted: 1033883 bytes
+[2026-02-10 22:40:48] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-10 22:40:48] [Success] Hash verification: PASSED
+[2026-02-10 22:40:48] [Success] Decrypted file saved: C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\Files\Decrypted\DEC_minmax_alpha_beta.pdf
+[2026-02-10 22:40:48] [Info] Verifying BLAKE hash...
+[2026-02-10 22:40:48] [Info] Actual BLAKE Hash:   b880a0e37f503a03...
+[2026-02-10 22:40:48] [Success] ✓ BLAKE HASH VERIFICATION PASSED!
+[2026-02-10 22:40:48] [Success] ✓ File decrypted and verified: C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\Files\Decrypted\DEC_minmax_alpha_beta.pdf
+[2026-02-10 22:40:49] [Success] Response: OK
+[2026-02-10 22:40:49] [Info] ─────────────────────────────────────────
+[2026-02-10 22:41:17] [Success] SERVER STOPPED

@@ -1,0 +1,82 @@
+﻿namespace _19221_ZI.Cryptography
+{
+    /// <summary>
+    /// XTEA (eXtended Tiny Encryption Algorithm) block cipher implementation
+    /// </summary>
+    public class XTEA
+    {
+        private const uint DELTA = 0x9E3779B9;
+        private const int NUM_ROUNDS = 32;
+        private uint[] _key = new uint[4];
+
+        public XTEA(byte[] keyBytes)
+        {
+            if (keyBytes.Length != 16)
+                throw new ArgumentException("XTEA key must be 16 bytes (128 bits)");
+
+            // Convert byte array to 4 uint32 values (little-endian)
+            for (int i = 0; i < 4; i++)
+            {
+                _key[i] = BitConverter.ToUInt32(keyBytes, i * 4);
+            }
+        }
+
+        private void Encrypt(ref uint v0, ref uint v1)
+        {
+            uint sum = 0;
+
+            for (int i = 0; i < NUM_ROUNDS; i++)
+            {
+                v0 += (((v1 << 4) ^ (v1 >> 5)) + v1) ^ (sum + _key[sum & 3]);
+                sum += DELTA;
+                v1 += (((v0 << 4) ^ (v0 >> 5)) + v0) ^ (sum + _key[(sum >> 11) & 3]);
+            }
+        }
+
+        private void Decrypt(ref uint v0, ref uint v1)
+        {
+            uint sum = unchecked(DELTA * NUM_ROUNDS);
+
+            for (int i = 0; i < NUM_ROUNDS; i++)
+            {
+                v1 -= (((v0 << 4) ^ (v0 >> 5)) + v0) ^ (sum + _key[(sum >> 11) & 3]);
+                sum -= DELTA;
+                v0 -= (((v1 << 4) ^ (v1 >> 5)) + v1) ^ (sum + _key[sum & 3]);
+            }
+        }
+
+        public byte[] EncryptBlock(byte[] data, int offset = 0)
+        {
+            if (data.Length - offset < 8)
+                throw new ArgumentException("Block must be at least 8 bytes");
+
+            uint v0 = BitConverter.ToUInt32(data, offset);
+            uint v1 = BitConverter.ToUInt32(data, offset + 4);
+
+            Encrypt(ref v0, ref v1);
+
+            byte[] result = new byte[8];
+            Array.Copy(BitConverter.GetBytes(v0), 0, result, 0, 4);
+            Array.Copy(BitConverter.GetBytes(v1), 0, result, 4, 4);
+
+            return result;
+        }
+
+        public byte[] DecryptBlock(byte[] data, int offset = 0)
+        {
+            if (data.Length - offset < 8)
+                throw new ArgumentException("Block must be at least 8 bytes");
+
+            uint v0 = BitConverter.ToUInt32(data, offset);
+            uint v1 = BitConverter.ToUInt32(data, offset + 4);
+
+            Decrypt(ref v0, ref v1);
+
+            byte[] result = new byte[8];
+            Array.Copy(BitConverter.GetBytes(v0), 0, result, 0, 4);
+            Array.Copy(BitConverter.GetBytes(v1), 0, result, 4, 4);
+
+            return result;
+        }
+    }
+}

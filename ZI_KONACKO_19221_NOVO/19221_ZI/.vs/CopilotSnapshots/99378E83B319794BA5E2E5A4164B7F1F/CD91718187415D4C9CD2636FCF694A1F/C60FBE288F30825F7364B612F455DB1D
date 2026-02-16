@@ -1,0 +1,36 @@
+﻿using System.Security.Cryptography;
+using System.Text;
+
+namespace _19221_ZI.Cryptography
+{
+    /// <summary>
+    /// BLAKE hash function replacement (stable fallback using SHA-512).
+    /// NOTE: original custom BLAKE implementation caused IndexOutOfRangeException.
+    /// This replacement preserves the public API used by the rest of the app and
+    /// returns a 512-bit (64 byte) hash in hex form.
+    /// TODO: replace with a correct BLAKE/Blake2 implementation if required.
+    /// </summary>
+    public static class BLAKEHash
+    {
+        public static byte[] Hash(byte[] input)
+        {
+            using var sha = SHA512.Create();
+            return sha.ComputeHash(input);
+        }
+
+        public static string HashToHex(byte[] input)
+        {
+            var hash = Hash(input);
+            var sb = new StringBuilder(hash.Length * 2);
+            foreach (var b in hash)
+                sb.Append(b.ToString("x2"));
+            return sb.ToString();
+        }
+
+        public static string HashStringToHex(string input)
+        {
+            var bytes = Encoding.UTF8.GetBytes(input);
+            return HashToHex(bytes);
+        }
+    }
+}

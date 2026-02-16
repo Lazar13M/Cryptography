@@ -1,0 +1,6 @@
+[2026-02-11 23:18:07] [Info] Starting decryption of file: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Encrypted\ENC_jonkler_toothless.png.enc
+[2026-02-11 23:18:07] [Info] Metadata read: jonkler_toothless.png, Size: 93794 bytes
+[2026-02-11 23:18:07] [Info] File decrypted: 93794 bytes
+[2026-02-11 23:18:07] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 23:18:07] [Success] Hash verification: PASSED
+[2026-02-11 23:18:07] [Success] Decrypted file saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_jonkler_toothless.png

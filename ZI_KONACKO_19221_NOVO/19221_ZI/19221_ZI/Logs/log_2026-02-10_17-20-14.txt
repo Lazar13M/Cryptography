@@ -1,0 +1,18 @@
+[2026-02-10 17:20:28] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-10 17:20:28] [Success] SERVER STARTED on port 5000
+[2026-02-10 17:20:28] [Info] Decryption Key: MySecretKey2025
+[2026-02-10 17:20:28] [Info] Hash Verification: BLAKE-256
+[2026-02-10 17:20:28] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-10 17:20:40] [Info] ─────────────────────────────────────────
+[2026-02-10 17:20:40] [Info] CLIENT CONNECTED: 127.0.0.1:62093
+[2026-02-10 17:20:40] [Info] Receiving: test_podaci.txt.txt (1.57 KB)
+[2026-02-10 17:20:40] [Success] ✓ File received and saved
+[2026-02-10 17:20:40] [Info] Processing file with key: MySecretKey2025...
+[2026-02-10 17:20:40] [Warning] Warning: Could not read metadata: Arithmetic operation resulted in an overflow.
+[2026-02-10 17:20:40] [Info] Decrypting with XTEA_CBC...
+[2026-02-10 17:20:40] [Info] Starting decryption of file: C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\Files\Received\ENC_test_podaci.txt.txt.enc
+[2026-02-10 17:20:40] [Error] Decryption error: Arithmetic operation resulted in an overflow.
+[2026-02-10 17:20:40] [Error] ✗ Decryption FAILED: Arithmetic operation resulted in an overflow.
+[2026-02-10 17:20:40] [Error] Response: ERROR:Decryption error: Arithmetic operation resulted in an overflow.
+[2026-02-10 17:20:40] [Info] ─────────────────────────────────────────
+[2026-02-10 17:29:05] [Success] SERVER STOPPED

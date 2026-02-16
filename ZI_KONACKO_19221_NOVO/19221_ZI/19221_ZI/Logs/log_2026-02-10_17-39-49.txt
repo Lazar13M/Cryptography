@@ -1,0 +1,28 @@
+[2026-02-10 17:40:00] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-10 17:40:00] [Success] SERVER STARTED on port 5000
+[2026-02-10 17:40:00] [Info] Decryption Key: MySecretKey2025
+[2026-02-10 17:40:00] [Info] Hash Verification: BLAKE-256
+[2026-02-10 17:40:00] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-10 17:40:07] [Info] ─────────────────────────────────────────
+[2026-02-10 17:40:07] [Info] CLIENT CONNECTED: 127.0.0.1:58531
+[2026-02-10 17:40:07] [Info] Receiving: test_podaci.txt.txt (1.63 KB)
+[2026-02-10 17:40:07] [Success] ✓ File received and saved
+[2026-02-10 17:40:07] [Info] Processing file with key: MySecretKey2025...
+[2026-02-10 17:40:07] [Info] Metadata: Algorithm=RC4, HashAlgo=BLAKE
+[2026-02-10 17:40:07] [Info] Expected BLAKE Hash: 62de39c0d5094745...
+[2026-02-10 17:40:07] [Info] Decrypting with RC4...
+[2026-02-10 17:40:07] [Info] Starting decryption of file: C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\Files\Received\ENC_test_podaci.txt.txt.enc
+[2026-02-10 17:40:07] [Info] Metadata read: test_podaci.txt.txt, Size: 1373 bytes
+[2026-02-10 17:40:07] [Info] Decrypting with RC4...
+[2026-02-10 17:40:07] [Info] File decrypted: 1373 bytes
+[2026-02-10 17:40:07] [Info] Computing BLAKE hash...
+[2026-02-10 17:40:07] [Warning] Hash verification: FAILED! Expected: 62de39c0d50947451e56f8d63e35b53d3a859db06e472b3c73925f26f345d33b, Got: 3f15432802b13b8276bdfc63fb14ca60b57e47a2e6c69b639200c24f29e41bdc
+[2026-02-10 17:40:07] [Success] Decrypted file saved: C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\Files\Decrypted\DEC_test_podaci.txt.txt
+[2026-02-10 17:40:07] [Info] Verifying BLAKE hash...
+[2026-02-10 17:40:07] [Info] Actual BLAKE Hash:   3f15432802b13b82...
+[2026-02-10 17:40:07] [Error] ✗ BLAKE HASH VERIFICATION FAILED!
+[2026-02-10 17:40:07] [Error]   Expected: 62de39c0d50947451e56f8d63e35b53d3a859db06e472b3c73925f26f345d33b
+[2026-02-10 17:40:07] [Error]   Actual:   3f15432802b13b8276bdfc63fb14ca60b57e47a2e6c69b639200c24f29e41bdc
+[2026-02-10 17:40:07] [Error] Response: ERROR:Hash verification failed - file may be corrupted or tampered
+[2026-02-10 17:40:07] [Info] ─────────────────────────────────────────
+[2026-02-10 17:43:05] [Success] SERVER STOPPED

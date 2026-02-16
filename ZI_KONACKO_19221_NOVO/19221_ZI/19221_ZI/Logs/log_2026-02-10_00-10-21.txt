@@ -1,0 +1,22 @@
+[2026-02-10 00:11:39] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-10 00:11:39] [Info] SENDING FILE TO SERVER
+[2026-02-10 00:11:39] [Info] ─────────────────────────────────────────
+[2026-02-10 00:11:39] [Info] Source: D:\ZI\19221_ZI\19221_ZI\Files\Original\test2.txt
+[2026-02-10 00:11:39] [Info] Server: 127.0.0.1:9999
+[2026-02-10 00:11:39] [Info] Algorithm: XTEA_CBC
+[2026-02-10 00:11:39] [Info] Hash: BLAKE-256
+[2026-02-10 00:11:39] [Info] ─────────────────────────────────────────
+[2026-02-10 00:11:39] [Info] Step 1: Encrypting and generating BLAKE hash...
+[2026-02-10 00:11:39] [Info] Starting encryption of file: D:\ZI\19221_ZI\19221_ZI\Files\Original\test2.txt
+[2026-02-10 00:11:39] [Info] File read: 1154 bytes
+[2026-02-10 00:11:39] [Info] Encrypting with XTEA-CBC...
+[2026-02-10 00:11:39] [Info] File encrypted: 1160 bytes
+[2026-02-10 00:11:39] [Info] Computing BLAKE hash...
+[2026-02-10 00:11:39] [Success] Hash computed: c08735be1767db13492cccf1b2fa1b98b8e77db38c90b6bd0783a8ef99060b0d
+[2026-02-10 00:11:39] [Success] File saved: D:\ZI\19221_ZI\19221_ZI\Files\Temp\SEND_d4249683-b8be-4c71-b6cd-eab208eea812.enc
+[2026-02-10 00:11:39] [Success] ✓ Encrypted copy: D:\ZI\19221_ZI\19221_ZI\Files\Encrypted\ENC_test2.txt.enc
+[2026-02-10 00:11:39] [Info] Step 2: Sending to server...
+[2026-02-10 00:11:39] [Success] ✓ Sent 1.46 KB
+[2026-02-10 00:11:39] [Info] Step 3: Waiting for server response...
+[2026-02-10 00:11:46] [Success] ✓ Server confirmed decryption and hash verification!
+[2026-02-10 00:11:46] [Info] ═══════════════════════════════════════════════════════════

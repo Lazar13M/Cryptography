@@ -1,0 +1,245 @@
+﻿using System.Text;
+
+namespace _19221_ZI.Cryptography
+{
+    /// <summary>
+    /// BLAKE-256 Hash Function Implementation
+    /// 
+    /// BLAKE je kriptografska hash funkcija koja je bila finalist u SHA-3 takmičenju.
+    /// Ova implementacija je BLAKE-256 varijanta koja proizvodi 256-bit (32 bajta) hash.
+    /// 
+    /// Karakteristike:
+    /// - Output: 256 bita (32 bajta)
+    /// - Block size: 512 bita (64 bajta)
+    /// - Rounds: 14
+    /// - Bazirana na ChaCha stream cipher strukturi
+    /// </summary>
+    public static class BLAKEHash
+    {
+        // BLAKE-256 konstante (prvih 16 cifara π u hex)
+        private static readonly uint[] C = new uint[16]
+        {
+            0x243F6A88, 0x85A308D3, 0x13198A2E, 0x03707344,
+            0xA4093822, 0x299F31D0, 0x082EFA98, 0xEC4E6C89,
+            0x452821E6, 0x38D01377, 0xBE5466CF, 0x34E90C6C,
+            0xC0AC29B7, 0xC97C50DD, 0x3F84D5B5, 0xB5470917
+        };
+
+        // BLAKE-256 inicijalne vrednosti (SHA-256 konstante)
+        private static readonly uint[] IV = new uint[8]
+        {
+            0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A,
+            0x510E527F, 0x9B05688C, 0x1F83D9AB, 0x5BE0CD19
+        };
+
+        // Permutacije za BLAKE sigma
+        private static readonly int[,] SIGMA = new int[10, 16]
+        {
+            { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 },
+            { 14, 10, 4, 8, 9, 15, 13, 6, 1, 12, 0, 2, 11, 7, 5, 3 },
+            { 11, 8, 12, 0, 5, 2, 15, 13, 10, 14, 3, 6, 7, 1, 9, 4 },
+            { 7, 9, 3, 1, 13, 12, 11, 14, 2, 6, 5, 10, 4, 0, 15, 8 },
+            { 9, 0, 5, 7, 2, 4, 10, 15, 14, 1, 11, 12, 6, 8, 3, 13 },
+            { 2, 12, 6, 10, 0, 11, 8, 3, 4, 13, 7, 5, 15, 14, 1, 9 },
+            { 12, 5, 1, 15, 14, 13, 4, 10, 0, 7, 6, 3, 9, 2, 8, 11 },
+            { 13, 11, 7, 14, 12, 1, 3, 9, 5, 0, 15, 4, 8, 6, 2, 10 },
+            { 6, 15, 14, 9, 11, 3, 0, 8, 12, 2, 13, 7, 1, 4, 10, 5 },
+            { 10, 2, 8, 4, 7, 6, 1, 5, 15, 11, 9, 14, 3, 12, 13, 0 }
+        };
+
+        private const int BLOCK_SIZE = 64; // 512 bita
+        private const int ROUNDS = 14;
+
+        /// <summary>
+        /// Izračunava BLAKE-256 hash za ulazne podatke
+        /// </summary>
+        public static byte[] Hash(byte[] input)
+        {
+            if (input == null)
+                throw new ArgumentNullException(nameof(input));
+
+            // Inicijalizacija stanja
+            uint[] h = new uint[8];
+            Array.Copy(IV, h, 8);
+
+            // Salt (sve nule za jednostavnu verziju)
+            uint[] s = new uint[4] { 0, 0, 0, 0 };
+
+            // Padding i procesiranje
+            byte[] padded = PadMessage(input);
+            ulong totalBits = (ulong)input.Length * 8;
+
+            int numBlocks = padded.Length / BLOCK_SIZE;
+
+            for (int i = 0; i < numBlocks; i++)
+            {
+                byte[] block = new byte[BLOCK_SIZE];
+                Array.Copy(padded, i * BLOCK_SIZE, block, 0, BLOCK_SIZE);
+
+                // Counter (broj bita obrađenih do sada)
+                ulong t = (i == numBlocks - 1) ? totalBits : (ulong)((i + 1) * BLOCK_SIZE * 8);
+
+                // Kompresija
+                Compress(h, block, s, t, i == numBlocks - 1 && input.Length % BLOCK_SIZE == 0);
+            }
+
+            // Konverzija rezultata u bajtove
+            byte[] result = new byte[32];
+            for (int i = 0; i < 8; i++)
+            {
+                byte[] bytes = BitConverter.GetBytes(h[i]);
+                if (BitConverter.IsLittleEndian)
+                    Array.Reverse(bytes);
+                Array.Copy(bytes, 0, result, i * 4, 4);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Padding poruke po BLAKE specifikaciji
+        /// </summary>
+        private static byte[] PadMessage(byte[] message)
+        {
+            int msgLen = message.Length;
+            int padLen = BLOCK_SIZE - ((msgLen + 9) % BLOCK_SIZE);
+            if (padLen == 0) padLen = BLOCK_SIZE;
+
+            byte[] padded = new byte[msgLen + padLen + 9];
+            Array.Copy(message, padded, msgLen);
+
+            // Dodaj 0x80 bajt
+            padded[msgLen] = 0x80;
+
+            // Dodaj 0x01 pre dužine (BLAKE marker)
+            padded[padded.Length - 9] |= 0x01;
+
+            // Dodaj dužinu poruke u bitovima (big-endian, 64 bita)
+            ulong bitLen = (ulong)msgLen * 8;
+            for (int i = 0; i < 8; i++)
+            {
+                padded[padded.Length - 8 + i] = (byte)(bitLen >> (56 - i * 8));
+            }
+
+            return padded;
+        }
+
+        /// <summary>
+        /// BLAKE kompresiona funkcija
+        /// </summary>
+        private static void Compress(uint[] h, byte[] block, uint[] s, ulong t, bool lastBlock)
+        {
+            // Parsiranje bloka u 16 uint32 reči
+            uint[] m = new uint[16];
+            for (int i = 0; i < 16; i++)
+            {
+                m[i] = (uint)(block[i * 4] << 24 | block[i * 4 + 1] << 16 |
+                              block[i * 4 + 2] << 8 | block[i * 4 + 3]);
+            }
+
+            // Inicijalizacija radnog vektora
+            uint[] v = new uint[16];
+            Array.Copy(h, 0, v, 0, 8);
+
+            v[8] = s[0] ^ C[0];
+            v[9] = s[1] ^ C[1];
+            v[10] = s[2] ^ C[2];
+            v[11] = s[3] ^ C[3];
+            v[12] = C[4];
+            v[13] = C[5];
+            v[14] = C[6];
+            v[15] = C[7];
+
+            // XOR counter sa v[12] i v[13]
+            uint t0 = (uint)(t & 0xFFFFFFFF);
+            uint t1 = (uint)(t >> 32);
+
+            if (!lastBlock)
+            {
+                v[12] ^= t0;
+                v[13] ^= t0;
+                v[14] ^= t1;
+                v[15] ^= t1;
+            }
+
+            // 14 rundi
+            for (int round = 0; round < ROUNDS; round++)
+            {
+                int sigmaRow = round % 10;
+
+                // Kolone
+                G(ref v[0], ref v[4], ref v[8], ref v[12], m[SIGMA[sigmaRow, 0]], m[SIGMA[sigmaRow, 1]]);
+                G(ref v[1], ref v[5], ref v[9], ref v[13], m[SIGMA[sigmaRow, 2]], m[SIGMA[sigmaRow, 3]]);
+                G(ref v[2], ref v[6], ref v[10], ref v[14], m[SIGMA[sigmaRow, 4]], m[SIGMA[sigmaRow, 5]]);
+                G(ref v[3], ref v[7], ref v[11], ref v[15], m[SIGMA[sigmaRow, 6]], m[SIGMA[sigmaRow, 7]]);
+
+                // Dijagonale
+                G(ref v[0], ref v[5], ref v[10], ref v[15], m[SIGMA[sigmaRow, 8]], m[SIGMA[sigmaRow, 9]]);
+                G(ref v[1], ref v[6], ref v[11], ref v[12], m[SIGMA[sigmaRow, 10]], m[SIGMA[sigmaRow, 11]]);
+                G(ref v[2], ref v[7], ref v[8], ref v[13], m[SIGMA[sigmaRow, 12]], m[SIGMA[sigmaRow, 13]]);
+                G(ref v[3], ref v[4], ref v[9], ref v[14], m[SIGMA[sigmaRow, 14]], m[SIGMA[sigmaRow, 15]]);
+            }
+
+            // Finalizacija
+            for (int i = 0; i < 8; i++)
+            {
+                h[i] ^= s[i % 4] ^ v[i] ^ v[i + 8];
+            }
+        }
+
+        /// <summary>
+        /// BLAKE G funkcija (mixing function)
+        /// </summary>
+        private static void G(ref uint a, ref uint b, ref uint c, ref uint d, uint mx, uint my)
+        {
+            a = a + b + (mx ^ C[0]);
+            d = RotateRight(d ^ a, 16);
+            c = c + d;
+            b = RotateRight(b ^ c, 12);
+            a = a + b + (my ^ C[1]);
+            d = RotateRight(d ^ a, 8);
+            c = c + d;
+            b = RotateRight(b ^ c, 7);
+        }
+
+        /// <summary>
+        /// Rotacija udesno za 32-bitne vrednosti
+        /// </summary>
+        private static uint RotateRight(uint value, int bits)
+        {
+            return (value >> bits) | (value << (32 - bits));
+        }
+
+        /// <summary>
+        /// Vraća hash kao heksadecimalni string
+        /// </summary>
+        public static string HashToHex(byte[] input)
+        {
+            byte[] hash = Hash(input);
+            StringBuilder sb = new StringBuilder(hash.Length * 2);
+            foreach (byte b in hash)
+            {
+                sb.Append(b.ToString("x2"));
+            }
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Hashuje string i vraća heksadecimalni rezultat
+        /// </summary>
+        public static string HashStringToHex(string input)
+        {
+            byte[] bytes = Encoding.UTF8.GetBytes(input);
+            return HashToHex(bytes);
+        }
+
+        /// <summary>
+        /// Verifikuje da li hash odgovara podacima
+        /// </summary>
+        public static bool Verify(byte[] data, string expectedHash)
+        {
+            string actualHash = HashToHex(data);
+            return string.Equals(actualHash, expectedHash, StringComparison.OrdinalIgnoreCase);
+        }
+    }
+}

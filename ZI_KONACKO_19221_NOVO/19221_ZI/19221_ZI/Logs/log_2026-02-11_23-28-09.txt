@@ -1,0 +1,48 @@
+[2026-02-11 23:28:25] [Success] SERVER STARTED on port 9999
+[2026-02-11 23:28:25] [Info] Decryption Key: MySecretKey2025
+[2026-02-11 23:28:25] [Info] Hash Verification: BLAKE-256
+[2026-02-11 23:28:25] [Success] SERVER STOPPED
+[2026-02-11 23:28:26] [Success] SERVER STARTED on port 9999
+[2026-02-11 23:28:26] [Info] Decryption Key: MySecretKey2025
+[2026-02-11 23:28:26] [Info] Hash Verification: BLAKE-256
+[2026-02-11 23:29:00] [Info] CLIENT CONNECTED: 127.0.0.1:60298
+[2026-02-11 23:29:00] [Info] Receiving: Screenshot 2026-01-29 213413.png (2.60 MB)
+[2026-02-11 23:29:00] [Success] File received and saved
+[2026-02-11 23:29:00] [Info] Processing file with key: MySecretKey2025...
+[2026-02-11 23:29:00] [Info] Metadata: Algorithm=XTEA_CBC, HashAlgo=BLAKE
+[2026-02-11 23:29:00] [Info] Expected BLAKE Hash: 429bc55efe9a2cb9...
+[2026-02-11 23:29:00] [Info] Decrypting with XTEA_CBC...
+[2026-02-11 23:29:00] [Info] Starting decryption of file: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Received\ENC_Screenshot 2026-01-29 213413.png.enc
+[2026-02-11 23:29:00] [Info] Metadata read: Screenshot 2026-01-29 213413.png, Size: 2729086 bytes
+[2026-02-11 23:29:00] [Info] File decrypted: 2729086 bytes
+[2026-02-11 23:29:00] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 23:29:00] [Success] Hash verification: PASSED
+[2026-02-11 23:29:00] [Success] Decrypted file saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_Screenshot 2026-01-29 213413.png
+[2026-02-11 23:29:00] [Info] Verifying BLAKE hash...
+[2026-02-11 23:29:01] [Info] Actual BLAKE Hash: 429bc55efe9a2cb9...
+[2026-02-11 23:29:01] [Success] BLAKE HASH VERIFICATION PASSED!
+[2026-02-11 23:29:01] [Success] File decrypted and verified: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_Screenshot 2026-01-29 213413.png
+[2026-02-11 23:29:06] [Success] Response: OK
+[2026-02-11 23:29:35] [Success] SERVER STOPPED
+[2026-02-11 23:29:36] [Success] SERVER STARTED on port 9999
+[2026-02-11 23:29:36] [Info] Decryption Key: MySecretKey2025
+[2026-02-11 23:29:36] [Info] Hash Verification: BLAKE-256
+[2026-02-11 23:29:53] [Info] CLIENT CONNECTED: 127.0.0.1:58739
+[2026-02-11 23:29:53] [Info] Receiving: Screenshot 2026-02-08 204210.png (91.51 KB)
+[2026-02-11 23:29:53] [Success] File received and saved
+[2026-02-11 23:29:53] [Info] Processing file with key: MySecretKey2025...
+[2026-02-11 23:29:53] [Info] Metadata: Algorithm=RC4, HashAlgo=BLAKE
+[2026-02-11 23:29:53] [Info] Expected BLAKE Hash: 38557063798c1af8...
+[2026-02-11 23:29:53] [Info] Decrypting with RC4...
+[2026-02-11 23:29:53] [Info] Starting decryption of file: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Received\ENC_Screenshot 2026-02-08 204210.png.enc
+[2026-02-11 23:29:53] [Info] Metadata read: Screenshot 2026-02-08 204210.png, Size: 93363 bytes
+[2026-02-11 23:29:53] [Info] File decrypted: 93363 bytes
+[2026-02-11 23:29:53] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 23:29:53] [Success] Hash verification: PASSED
+[2026-02-11 23:29:53] [Success] Decrypted file saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_Screenshot 2026-02-08 204210.png
+[2026-02-11 23:29:53] [Info] Verifying BLAKE hash...
+[2026-02-11 23:29:53] [Info] Actual BLAKE Hash: 38557063798c1af8...
+[2026-02-11 23:29:53] [Success] BLAKE HASH VERIFICATION PASSED!
+[2026-02-11 23:29:53] [Success] File decrypted and verified: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_Screenshot 2026-02-08 204210.png
+[2026-02-11 23:29:55] [Success] Response: OK
+[2026-02-11 23:30:39] [Success] SERVER STOPPED

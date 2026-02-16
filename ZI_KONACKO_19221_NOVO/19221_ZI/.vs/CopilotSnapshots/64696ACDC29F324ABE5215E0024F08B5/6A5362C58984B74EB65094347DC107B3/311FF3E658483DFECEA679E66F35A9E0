@@ -1,0 +1,103 @@
+﻿namespace _19221_ZI.Services
+{
+    /// <summary>
+    /// Service for monitoring file system changes
+    /// </summary>
+    public class FileSystemWatcherService : IDisposable
+    {
+        private FileSystemWatcher? _watcher;
+        private readonly ILogger _logger;
+        private readonly FileEncryptionService _encryptionService;
+        private readonly string _outputDirectory;
+        private readonly string _encryptionKey;
+        private readonly CryptoService.EncryptionMethod _encryptionMethod;
+
+        public event EventHandler<string>? FileDetected;
+
+        public FileSystemWatcherService(
+            ILogger logger,
+            FileEncryptionService encryptionService,
+            string outputDirectory)
+        {
+            _logger = logger;
+            _encryptionService = encryptionService;
+            _outputDirectory = outputDirectory;
+            _encryptionKey = "DefaultKey123456"; // Default key
+            _encryptionMethod = CryptoService.EncryptionMethod.XTEA_CBC;
+        }
+
+        public void Start(string watchPath)
+        {
+            try
+            {
+                if (!Directory.Exists(watchPath))
+                {
+                    _logger.Log($"Watch path does not exist: {watchPath}", LogLevel.Warning);
+                    return;
+                }
+
+                _watcher = new FileSystemWatcher(watchPath)
+                {
+                    NotifyFilter = NotifyFilters.FileName | NotifyFilters.LastWrite,
+                    Filter = "*.*"
+                };
+
+                _watcher.Created += OnFileCreated;
+                _watcher.EnableRaisingEvents = true;
+
+                _logger.Log($"File System Watcher started for: {watchPath}", LogLevel.Success);
+            }
+            catch (Exception ex)
+            {
+                _logger.Log($"FSW start error: {ex.Message}", LogLevel.Error);
+            }
+        }
+
+        public void Stop()
+        {
+            if (_watcher != null)
+            {
+                _watcher.EnableRaisingEvents = false;
+                _watcher.Dispose();
+                _watcher = null;
+                _logger.Log("File System Watcher stopped", LogLevel.Success);
+            }
+        }
+
+        private void OnFileCreated(object sender, FileSystemEventArgs e)
+        {
+            try
+            {
+                // Wait for file to be fully written
+                Thread.Sleep(1000);
+
+                if (!File.Exists(e.FullPath))
+                    return;
+
+                _logger.Log($"File detected: {e.Name}");
+                FileDetected?.Invoke(this, e.FullPath);
+
+                // Auto-encrypt the file
+                string outputFileName = $"encrypted_{Path.GetFileNameWithoutExtension(e.FullPath)}.enc";
+                string outputPath = Path.Combine(_outputDirectory, outputFileName);
+
+                _encryptionService.EncryptAndSaveFile(
+                    e.FullPath,
+                    outputPath,
+                    _encryptionKey,
+                    _encryptionMethod);
+
+                _logger.Log($"File auto-encrypted: {outputFileName}", LogLevel.Success);
+            }
+            catch (Exception ex)
+            {
+                _logger.Log($"FSW processing error: {ex.Message}", LogLevel.Error);
+            }
+        }
+
+        public void Dispose()
+        {
+            Stop();
+        }
+    }
+}

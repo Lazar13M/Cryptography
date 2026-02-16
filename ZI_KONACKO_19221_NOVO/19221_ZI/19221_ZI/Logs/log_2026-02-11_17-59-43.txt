@@ -1,0 +1,26 @@
+[2026-02-11 18:00:07] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-11 18:00:07] [Success] SERVER STARTED on port 9999
+[2026-02-11 18:00:07] [Info] Decryption Key: MySecretKey2025
+[2026-02-11 18:00:07] [Info] Hash Verification: BLAKE-256
+[2026-02-11 18:00:07] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-11 18:00:18] [Info] ─────────────────────────────────────────
+[2026-02-11 18:00:18] [Info] CLIENT CONNECTED: 127.0.0.1:58746
+[2026-02-11 18:00:18] [Info] Receiving: rca.txt (3.19 KB)
+[2026-02-11 18:00:18] [Success] ✓ File received and saved
+[2026-02-11 18:00:18] [Info] Processing file with key: MySecretKey2025...
+[2026-02-11 18:00:18] [Info] Metadata: Algorithm=RC4, HashAlgo=BLAKE
+[2026-02-11 18:00:18] [Info] Expected BLAKE Hash: 51aed586c8b956c0...
+[2026-02-11 18:00:18] [Info] Decrypting with RC4...
+[2026-02-11 18:00:18] [Info] Starting decryption of file: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Received\ENC_rca.txt.enc
+[2026-02-11 18:00:18] [Info] Metadata read: rca.txt, Size: 2983 bytes
+[2026-02-11 18:00:18] [Info] File decrypted: 2983 bytes
+[2026-02-11 18:00:18] [Info] Computing BLAKE-256 integrity hash...
+[2026-02-11 18:00:18] [Success] Hash verification: PASSED
+[2026-02-11 18:00:18] [Success] Decrypted file saved: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_rca.txt
+[2026-02-11 18:00:18] [Info] Verifying BLAKE hash...
+[2026-02-11 18:00:18] [Info] Actual BLAKE Hash:   51aed586c8b956c0...
+[2026-02-11 18:00:18] [Success] ✓ BLAKE HASH VERIFICATION PASSED!
+[2026-02-11 18:00:18] [Success] ✓ File decrypted and verified: C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\Files\Decrypted\DEC_rca.txt
+[2026-02-11 18:00:20] [Success] Response: OK
+[2026-02-11 18:00:20] [Info] ─────────────────────────────────────────
+[2026-02-11 18:00:44] [Success] SERVER STOPPED

@@ -1,0 +1,66 @@
+D:\ZI\19221_ZI\19221_ZI\bin\Debug\net8.0-windows\19221_ZI.exe
+D:\ZI\19221_ZI\19221_ZI\bin\Debug\net8.0-windows\19221_ZI.dll
+D:\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\_19221_ZI.Form1.resources
+D:\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.csproj.GenerateResource.cache
+D:\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.GeneratedMSBuildEditorConfig.editorconfig
+D:\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.AssemblyInfoInputs.cache
+D:\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.AssemblyInfo.cs
+D:\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.csproj.CoreCompileInputs.cache
+D:\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.dll
+D:\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\refint\19221_ZI.dll
+D:\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.pdb
+D:\ZI\19221_ZI\19221_ZI\bin\Debug\net8.0-windows\19221_ZI.deps.json
+D:\ZI\19221_ZI\19221_ZI\bin\Debug\net8.0-windows\19221_ZI.runtimeconfig.json
+D:\ZI\19221_ZI\19221_ZI\bin\Debug\net8.0-windows\19221_ZI.pdb
+D:\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.genruntimeconfig.cache
+D:\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\ref\19221_ZI.dll
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\bin\Debug\net8.0-windows\19221_ZI.exe
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\bin\Debug\net8.0-windows\19221_ZI.deps.json
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\bin\Debug\net8.0-windows\19221_ZI.runtimeconfig.json
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\bin\Debug\net8.0-windows\19221_ZI.dll
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\bin\Debug\net8.0-windows\19221_ZI.pdb
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\_19221_ZI.Form1.resources
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.csproj.GenerateResource.cache
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.AssemblyInfoInputs.cache
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.AssemblyInfo.cs
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.csproj.CoreCompileInputs.cache
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.sourcelink.json
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.dll
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\refint\19221_ZI.dll
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.pdb
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.genruntimeconfig.cache
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\ref\19221_ZI.dll
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\bin\Debug\net8.0-windows\19221_ZI.exe
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\bin\Debug\net8.0-windows\19221_ZI.deps.json
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\bin\Debug\net8.0-windows\19221_ZI.runtimeconfig.json
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\bin\Debug\net8.0-windows\19221_ZI.dll
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\bin\Debug\net8.0-windows\19221_ZI.pdb
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\_19221_ZI.Form1.resources
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.csproj.GenerateResource.cache
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.AssemblyInfoInputs.cache
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.AssemblyInfo.cs
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.csproj.CoreCompileInputs.cache
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.sourcelink.json
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.dll
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\refint\19221_ZI.dll
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.pdb
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.genruntimeconfig.cache
+C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI_KONACKO_19221\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\ref\19221_ZI.dll
+C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\bin\Debug\net8.0-windows\19221_ZI.exe
+C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\bin\Debug\net8.0-windows\19221_ZI.deps.json
+C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\bin\Debug\net8.0-windows\19221_ZI.runtimeconfig.json
+C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\bin\Debug\net8.0-windows\19221_ZI.dll
+C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\bin\Debug\net8.0-windows\19221_ZI.pdb
+C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\_19221_ZI.Form1.resources
+C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.csproj.GenerateResource.cache
+C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.AssemblyInfoInputs.cache
+C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.AssemblyInfo.cs
+C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.csproj.CoreCompileInputs.cache
+C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.dll
+C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\refint\19221_ZI.dll
+C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.pdb
+C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\19221_ZI.genruntimeconfig.cache
+C:\Users\mijov\OneDrive\Desktop\ZI_KONACKO_19221_NOVO\19221_ZI\19221_ZI\obj\Debug\net8.0-windows\ref\19221_ZI.dll

@@ -1,0 +1,20 @@
+[2026-02-10 17:07:34] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-10 17:07:34] [Success] SERVER STARTED on port 5000
+[2026-02-10 17:07:34] [Info] Decryption Key: MySecretKey2025
+[2026-02-10 17:07:34] [Info] Hash Verification: BLAKE-256
+[2026-02-10 17:07:34] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-10 17:07:51] [Info] ─────────────────────────────────────────
+[2026-02-10 17:07:51] [Info] CLIENT CONNECTED: 127.0.0.1:60517
+[2026-02-10 17:07:51] [Info] Receiving: {"FileName":"test_podaci.txt.txt","FileSize":1373,"CreationTime":"2026-02-10T17:07:51.3387893+01:00","Algorithm":"RC4","HashAlgorithm":"BLAKE","Checksum":"62de39c0d50947451e56f8d63e35b53d3a859db06e472b3c73925f26f345d33b","IV":null} (5092997.82 TB)
+[2026-02-10 17:07:51] [Error] Error: The filename, directory name, or volume label syntax is incorrect. : 'C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\Files\Received\ENC_{"FileName":"test_podaci.txt.txt","FileSize":1373,"CreationTime":"2026-02-10T17:07:51.3387893+01:00","Algorithm":"RC4","HashAlgorithm":"BLAKE","Checksum":"62de39c0d50947451e56f8d63e35b53d3a859db06e472b3c73925f26f345d33b","IV":null}.enc'
+[2026-02-10 17:09:30] [Success] SERVER STOPPED
+[2026-02-10 17:09:37] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-10 17:09:37] [Success] SERVER STARTED on port 5000
+[2026-02-10 17:09:37] [Info] Decryption Key: MySecretKey2025
+[2026-02-10 17:09:37] [Info] Hash Verification: BLAKE-256
+[2026-02-10 17:09:37] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-10 17:09:44] [Info] ─────────────────────────────────────────
+[2026-02-10 17:09:44] [Info] CLIENT CONNECTED: 127.0.0.1:60522
+[2026-02-10 17:09:44] [Info] Receiving: {"FileName":"test_podaci.txt.txt","FileSize":1373,"CreationTime":"2026-02-10T17:09:44.252929+01:00","Algorithm":"RC4","HashAlgorithm":"BLAKE","Checksum":"62de39c0d50947451e56f8d63e35b53d3a859db06e472b3c73925f26f345d33b","IV":null} (5092997.82 TB)
+[2026-02-10 17:09:44] [Error] Error: The filename, directory name, or volume label syntax is incorrect. : 'C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\Files\Received\ENC_{"FileName":"test_podaci.txt.txt","FileSize":1373,"CreationTime":"2026-02-10T17:09:44.252929+01:00","Algorithm":"RC4","HashAlgorithm":"BLAKE","Checksum":"62de39c0d50947451e56f8d63e35b53d3a859db06e472b3c73925f26f345d33b","IV":null}.enc'
+[2026-02-10 17:20:04] [Success] SERVER STOPPED

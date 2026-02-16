@@ -1,0 +1,26 @@
+[2026-02-10 18:03:04] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-10 18:03:04] [Success] SERVER STARTED on port 5000
+[2026-02-10 18:03:04] [Info] Decryption Key: MySecretKey2025
+[2026-02-10 18:03:04] [Info] Hash Verification: BLAKE-256
+[2026-02-10 18:03:04] [Info] ═══════════════════════════════════════════════════════════
+[2026-02-10 18:03:23] [Info] ─────────────────────────────────────────
+[2026-02-10 18:03:23] [Info] CLIENT CONNECTED: 127.0.0.1:55374
+[2026-02-10 18:03:23] [Info] Receiving: krosher.txt (602.00 B)
+[2026-02-10 18:03:23] [Success] ✓ File received and saved
+[2026-02-10 18:03:23] [Info] Processing file with key: MySecretKey2025...
+[2026-02-10 18:03:23] [Info] Metadata: Algorithm=XTEA_CBC, HashAlgo=BLAKE
+[2026-02-10 18:03:23] [Info] Expected BLAKE Hash: 9202e09007b64c35...
+[2026-02-10 18:03:23] [Info] Decrypting with XTEA_CBC...
+[2026-02-10 18:03:23] [Info] Starting decryption of file: C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\Files\Received\ENC_krosher.txt.enc
+[2026-02-10 18:03:23] [Info] Metadata read: krosher.txt, Size: 298 bytes
+[2026-02-10 18:03:23] [Info] File decrypted: 298 bytes
+[2026-02-10 18:03:23] [Info] Computing BLAKE hash...
+[2026-02-10 18:03:23] [Success] Hash verification: PASSED
+[2026-02-10 18:03:23] [Success] Decrypted file saved: C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\Files\Decrypted\DEC_krosher.txt
+[2026-02-10 18:03:23] [Info] Verifying BLAKE hash...
+[2026-02-10 18:03:23] [Info] Actual BLAKE Hash:   9202e09007b64c35...
+[2026-02-10 18:03:23] [Success] ✓ BLAKE HASH VERIFICATION PASSED!
+[2026-02-10 18:03:23] [Success] ✓ File decrypted and verified: C:\Users\jovan\jovan\Desktop\bitno\4. godina\zastita inf\ZI\19221_ZI\19221_ZI\Files\Decrypted\DEC_krosher.txt
+[2026-02-10 18:04:07] [Success] Response: OK
+[2026-02-10 18:04:07] [Info] ─────────────────────────────────────────
+[2026-02-10 18:04:08] [Success] SERVER STOPPED
